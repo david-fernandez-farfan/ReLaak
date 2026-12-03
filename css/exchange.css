@@ -1,8 +1,8 @@
 
 .xc-page{padding-bottom:48px}
-.xc-tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:16px;border-bottom:1px solid var(--border)}
+.xc-tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:16px;border-bottom:1px solid var(--strong)}
 .xc-tabs a{padding:12px 14px;min-height:44px;white-space:nowrap;font-weight:600;color:var(--muted);border-bottom:3px solid transparent}
-.xc-tabs a[aria-current=page]{color:var(--forest);border-color:var(--forest)}
+.xc-tabs a[aria-current=page]{color:var(--text);border-color:var(--accent)}
 .xc-ctl{display:grid;gap:12px;margin-bottom:16px}
 .xc-s{display:flex;gap:8px}
 .xc-s .mp-in{flex:1}
@@ -15,36 +15,38 @@
 @media(max-width:520px){.xc-grid{grid-template-columns:1fr}}
 @media(min-width:900px){.xc-grid{grid-template-columns:repeat(3,1fr)}}
 @media(min-width:1200px){.xc-grid{grid-template-columns:repeat(4,1fr)}}
-.xc{position:relative;background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden}
+.xc{position:relative;background:var(--card);border:1px solid var(--strong);border-radius:0;overflow:hidden}
 .xc-img,.thumb img{display:block}
 .xc-img{aspect-ratio:4/3;background:var(--soft);color:var(--forest);display:grid;place-items:center}
 .xc-img img,.xc-big img,.thumb img{width:100%;height:100%;object-fit:cover}
 .xc-ph{display:grid;place-items:center;width:100%;height:100%;color:var(--forest)}
-.xc-save{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:var(--card);color:var(--forest);display:grid;place-items:center;cursor:pointer}
+.xc-save{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:0;border:1px solid var(--border);background:var(--card);color:var(--forest);display:grid;place-items:center;cursor:pointer}
 .xc-b{padding:14px}
-.xc-b h3{font-size:17px;margin-bottom:4px}
+.xc-b h3{font-size:18px;margin-bottom:4px}
+.xc-m{font-family:IBM Plex Mono,monospace}
 .xc-b h3 a:hover{text-decoration:underline}
 .xc-m{font-size:13px;color:var(--muted);margin:2px 0}
 .xw{border-style:dashed;border-color:var(--forest)}
-.xc-empty{grid-column:1/-1;text-align:center;padding:32px;background:var(--card);border:1px dashed var(--border);border-radius:16px}
+.xc-empty{grid-column:1/-1;text-align:center;padding:32px;background:var(--card);border:1px dashed var(--border);border-radius:0}
 .xc-det{display:grid;gap:24px}
 @media(min-width:900px){.xc-det{grid-template-columns:1fr 1fr}}
 .xc-big{display:grid;gap:8px}
-.xc-big>*:first-child{aspect-ratio:4/3;background:var(--soft);border-radius:16px;overflow:hidden;display:grid;place-items:center;width:100%}
-.xc-big img{border-radius:16px}
+.xc-big>*:first-child{aspect-ratio:4/3;background:var(--soft);border-radius:0;overflow:hidden;display:grid;place-items:center;width:100%}
+.xc-big img{border-radius:0}
 .xc-dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:16px 0;font-size:15px}
 .xc-dl dt{color:var(--muted)}.xc-dl dd{margin:0}
 .xc-form{max-width:720px}
 .xf{margin-bottom:4px}
-.err{color:#B94A48;font-size:13px;margin:4px 0 0;min-height:0}
-:root[data-theme=dark] .err,.err:where(*){}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .err{color:#F09B97}}
+.err{color:var(--error);font-size:13px;margin:4px 0 0;min-height:0}
 .xc-prev{display:flex;gap:10px;margin-top:8px}
-.xc-prev img{width:96px;height:72px;object-fit:cover;border-radius:10px;display:block}
+.xc-prev img{width:96px;height:72px;object-fit:cover;border-radius:2px;display:block}
 .xc-prev span{display:grid;gap:4px}
 .xc-gl{padding-left:20px;margin:12px 0;display:grid;gap:4px}
-.xc-dlg{border:1px solid var(--border);border-radius:16px;padding:0;background:var(--card);color:var(--text);width:min(520px,calc(100vw - 24px));max-height:calc(100vh - 24px)}
+.xc-dlg{border:1px solid var(--border);border-radius:0;padding:0;background:var(--card);color:var(--text);width:min(520px,calc(100vw - 24px));max-height:calc(100vh - 24px)}
 .xc-dlg::backdrop{background:rgba(0,0,0,.5)}
 .xc-dc{padding:20px}
 .xc-dc h2{font-size:22px;margin-bottom:10px}
 .xc-pv{max-width:260px;margin-bottom:10px}
+
+.xc-dlg{border:1px solid var(--strong);border-radius:0;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.xw{border:1px solid var(--strong);border-left:4px solid var(--accent)}

@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ReLaak — Give Your Household Items a Second Life</title>
 <meta name="description" content="Discover local donation, sharing and reuse opportunities in The Hague. Give your unwanted household items a second life.">
-<meta name="theme-color" content="#245C42">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23245C42'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#192C35">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23192C35'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
 <link rel="stylesheet" href="css/map.css">
 <link rel="stylesheet" href="css/donate.css">
@@ -16,87 +16,93 @@
 <link rel="stylesheet" href="css/moveout.css">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
---forest:#245C42;--deep:#163D2B;--sage:#A9C3A4;--soft:#E5EEE2;--bg:#F8F9F4;--card:#fff;--text:#203229;--muted:#59675F;--border:#DDE5DA;--amber:#E5B76A;--onforest:#fff;--btn2:#fff;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--forest:#6FB58F;--deep:#0E2A1D;--sage:#3E5C48;--soft:#1B2B22;--bg:#101A15;--card:#16231C;--text:#EAF1EC;--muted:#A5B5AB;--border:#2B3D32;--onforest:#0E2A1D;--btn2:#16231C;color-scheme:dark}}
-:root[data-theme="dark"]{--forest:#6FB58F;--deep:#0E2A1D;--sage:#3E5C48;--soft:#1B2B22;--bg:#101A15;--card:#16231C;--text:#EAF1EC;--muted:#A5B5AB;--border:#2B3D32;--onforest:#0E2A1D;--btn2:#16231C;color-scheme:dark}
+--forest:#192C35;--deep:#0F1D24;--sage:#D8DFCF;--soft:#D8DFCF;--bg:#F4F1E8;--card:#FFFFFF;--text:#192C35;--muted:#58666C;--border:#B9C1BC;--amber:#E46B35;--onforest:#FFFFFF;--btn2:#FFFFFF;
+--accent:#E46B35;--accent-dark:#C65325;--accent-soft:#F8E1D4;--strong:#192C35;--grey:#E8E9E4;--success:#28734D;--warning:#8A5B00;--error:#B33A32;--info:#285D82;--mono:IBM Plex Mono,ui-monospace,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--forest:#F4F1E8;--deep:#FFFFFF;--sage:#223740;--soft:#223740;--bg:#101C22;--card:#192C35;--text:#F4F1E8;--muted:#B7C2C5;--border:#40545D;--onforest:#192C35;--btn2:#192C35;--strong:#F4F1E8;--grey:#16252C;--success:#6FCB9C;--warning:#E0B14A;--error:#F09B97;--info:#7FB4DA;color-scheme:dark}}
+:root[data-theme="dark"]{--forest:#F4F1E8;--deep:#FFFFFF;--sage:#223740;--soft:#223740;--bg:#101C22;--card:#192C35;--text:#F4F1E8;--muted:#B7C2C5;--border:#40545D;--onforest:#192C35;--btn2:#192C35;--strong:#F4F1E8;--grey:#16252C;--success:#6FCB9C;--warning:#E0B14A;--error:#F09B97;--info:#7FB4DA;color-scheme:dark}
 *,*::before,*::after{box-sizing:inherit}
 html{scroll-padding-top:calc(88px + env(safe-area-inset-top,0px));height:100%}
-body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.6 Inter,system-ui,sans-serif;overflow-x:hidden}
-h1,h2,h3,.logo{font-family:Manrope,Inter,system-ui,sans-serif;color:var(--text);line-height:1.12;margin:0}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.6 IBM Plex Sans,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,.logo{font-family:Space Grotesk,system-ui,sans-serif;color:var(--text);line-height:1.08;margin:0;letter-spacing:-.025em}
 a{color:inherit;text-decoration:none}
 p{margin:0}
 .wrap{max-width:1280px;margin:0 auto;padding:0 20px}
 @media(min-width:768px){.wrap{padding:0 40px}}
-:focus-visible{outline:3px solid var(--forest);outline-offset:3px;border-radius:6px}
-.skip{position:absolute;left:12px;top:-60px;background:var(--forest);color:var(--onforest);padding:10px 16px;border-radius:8px;z-index:100}
+:focus-visible{outline:3px solid var(--text);outline-offset:3px;border-radius:0}
+footer :focus-visible,.final :focus-visible,.mo-count :focus-visible,.strip :focus-visible{outline-color:#F4F1E8}
+.skip{position:absolute;left:12px;top:-60px;background:var(--forest);color:var(--onforest);padding:10px 16px;border-radius:2px;z-index:100}
 .skip:focus{top:calc(8px + env(safe-area-inset-top,0px))}
 svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 /* nav */
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--bg);border-bottom:1px solid var(--border);transition:box-shadow .2s}
-header.scrolled{box-shadow:0 4px 16px rgba(22,61,43,.08)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--bg);border-bottom:1px solid var(--strong)}
+header.scrolled{border-bottom-width:2px}
 .bar{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
-.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:26px;color:var(--forest);letter-spacing:-.02em}
-.logo span{color:var(--forest)}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:26px;color:var(--text);letter-spacing:-.04em}
+.logo svg{color:var(--accent)}
+.logo .dot{color:var(--accent);font-style:normal}
+.logo span{color:var(--text)}
 .links{display:none;gap:4px}
-.links a{padding:8px 14px;border-radius:10px;font-weight:500;font-size:15px;color:var(--muted);transition:background .2s,color .2s}
-.links a:hover{background:var(--soft);color:var(--text)}
-.links a[aria-current=page]{background:var(--soft);color:var(--forest);font-weight:600}
+.links a{padding:8px 12px;border-radius:0;font-weight:500;font-size:15px;color:var(--text);transition:background .15s}
+.links a:hover{background:var(--sage)}
+.links a[aria-current=page],#panel a.l[aria-current=page]{background:transparent;font-weight:600;box-shadow:inset 0 -3px 0 var(--accent)}
 .right{display:flex;align-items:center;gap:10px}
 .lang{position:relative}
-.lang button,.menu-btn{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:10px;font:500 14px Inter,sans-serif;cursor:pointer}
+.lang button,.menu-btn{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:1px solid var(--strong);background:var(--card);color:var(--text);border-radius:0;font:500 13px IBM Plex Mono,monospace;cursor:pointer}
 .menu-btn{width:44px;justify-content:center;padding:0}
-.lang ul{position:absolute;right:0;top:50px;margin:0;padding:6px;list-style:none;background:var(--card);border:1px solid var(--border);border-radius:12px;min-width:210px;box-shadow:0 8px 24px rgba(22,61,43,.12)}
-.lang li{padding:9px 10px;font-size:14px;border-radius:8px}
+.lang ul{position:absolute;right:0;top:50px;margin:0;padding:6px;list-style:none;background:var(--card);border:1px solid var(--border);border-radius:2px;min-width:210px;box-shadow:0 8px 24px rgba(22,61,43,.12)}
+.lang li{padding:9px 10px;font-size:14px;border-radius:2px}
 .lang li small{display:block;color:var(--muted)}
 .lang[hidden],.lang ul[hidden]{display:none}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;font:600 16px Inter,sans-serif;border:1.5px solid var(--forest);background:var(--forest);color:var(--onforest);cursor:pointer;transition:background .2s,transform .2s,border-color .2s}
-.btn:hover{background:var(--deep);border-color:var(--deep)}
-:root[data-theme=dark] .btn:hover{background:#8CCBA8}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:0 22px;border-radius:2px;font:500 15px IBM Plex Sans,sans-serif;border:1px solid var(--strong);background:var(--strong);color:var(--bg);cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.btn svg{transition:transform .15s}.btn:hover svg{transform:translateX(3px)}
+.btn:hover{background:var(--accent-dark);border-color:var(--accent-dark);color:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn.sec:hover{color:var(--text)}}
 .btn:active{transform:translateY(1px)}
-.btn.sec{background:var(--btn2);color:var(--forest)}
-.btn.sec:hover{background:var(--soft)}
+.btn.sec{background:transparent;color:var(--text);border-color:var(--strong)}
+.btn.acc{background:var(--accent);border-color:var(--accent);color:#192C35;font-weight:700}.btn.acc:hover{background:var(--accent-dark);border-color:var(--accent-dark);color:#fff}
+.btn.sec:hover{background:var(--strong);color:var(--bg);border-color:var(--strong)}
 .btn.sm{min-height:44px;padding:0 16px;font-size:15px;display:none}
-.btn.light{background:#fff;color:#163D2B;border-color:#fff}
-.btn.light:hover{background:#E5EEE2}
-.btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
-.btn.ghost:hover{background:rgba(255,255,255,.12)}
+.btn.light{background:#F4F1E8;color:#192C35;border-color:#F4F1E8}
+.btn.light:hover{background:#E46B35;border-color:#E46B35;color:#192C35}
+.btn.ghost{background:transparent;color:#F4F1E8;border-color:#F4F1E8}
+.btn.ghost:hover{background:#F4F1E8;color:#192C35}
 @media(min-width:1024px){.links{display:flex}.btn.sm{display:inline-flex}.menu-btn{display:none}}
 #panel{position:fixed;inset:calc(73px + env(safe-area-inset-top,0px)) 0 0 0;background:var(--bg);padding:20px;display:flex;flex-direction:column;gap:4px;z-index:49;overflow:auto}
 #panel[hidden]{display:none}
-#panel a.l{padding:14px 12px;border-radius:12px;font-weight:600;font-size:18px}
+#panel a.l{padding:14px 12px;border-radius:2px;font-weight:600;font-size:18px}
 #panel a.l[aria-current=page]{background:var(--soft);color:var(--forest)}
 #panel .btn{margin-top:auto}
 /* sections */
-section{padding:56px 0}
+section{padding:56px 0;border-top:1px solid var(--strong)}
 @media(min-width:1024px){section{padding:96px 0}}
-.alt{background:var(--soft)}
+.alt{background:var(--grey)}
 .head{max-width:680px;margin-bottom:36px}
-.head h2,h2.t{font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-.02em}
+.head h2,h2.t{font-size:clamp(30px,4.4vw,48px);font-weight:700;letter-spacing:-.035em}
 .head p{color:var(--muted);margin-top:12px}
 .grid{display:grid;gap:16px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;transition:border-color .2s,box-shadow .2s}
-a.card:hover{border-color:var(--forest);box-shadow:0 8px 24px rgba(22,61,43,.1)}
-.ic{width:48px;height:48px;border-radius:12px;background:var(--soft);color:var(--forest);display:grid;place-items:center;margin-bottom:16px}
-.alt .ic{background:var(--card)}
-.pill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--soft);color:var(--forest);font-weight:600;font-size:14px}
-.more{display:inline-flex;align-items:center;gap:6px;color:var(--forest);font-weight:600;margin-top:16px;font-size:15px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:0;padding:24px;transition:border-color .15s,background .15s}
+a.card:hover{border-color:var(--strong);background:var(--sage)}
+.ic{width:48px;height:48px;border-radius:0;background:var(--sage);color:var(--text);display:grid;place-items:center;margin-bottom:16px}
+.alt .ic{background:var(--card);border:1px solid var(--border)}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border:1px solid var(--strong);background:transparent;color:var(--text);font:500 12px IBM Plex Mono,monospace;letter-spacing:.06em;text-transform:uppercase}
+.more{display:inline-flex;align-items:center;gap:6px;color:var(--text);font-weight:600;margin-top:16px;font-size:15px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--accent);text-decoration-thickness:2px}
 a.card:hover .more svg{transform:translateX(4px)}
 .more svg{transition:transform .2s}
 /* hero */
 .hero{display:grid;gap:40px;align-items:center;padding:40px 0 56px}
-.hero h1{font-size:clamp(38px,6.4vw,68px);font-weight:800;letter-spacing:-.03em;margin:18px 0 20px}
-.hero h1 em{font-style:normal;color:var(--forest)}
+.hero h1{font-size:clamp(40px,7.4vw,92px);font-weight:700;letter-spacing:-.045em;line-height:1;margin:20px 0 24px}
+.hero h1 em{font-style:normal;background:linear-gradient(transparent 64%,var(--accent) 64%)}
 .hero p.lead{font-size:18px;color:var(--muted);max-width:540px}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 20px}
 .cta .btn{flex:1 1 220px}
 @media(min-width:640px){.cta .btn{flex:0 0 auto}}
 .reassure{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:15px}
-.visual{position:relative;border-radius:28px;background:var(--soft);padding:20px;aspect-ratio:1/1;max-width:560px;width:100%;margin:0 auto}
+.visual{position:relative;border:1px solid var(--strong);background:#192C35;padding:0;aspect-ratio:1/1;max-width:560px;width:100%;margin:0 auto}
 .visual svg.scene{width:100%;height:100%;display:block}
-.float{position:absolute;display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:10px 14px;box-shadow:0 6px 20px rgba(22,61,43,.12);font-size:13px;line-height:1.3;max-width:200px}
+.float{position:absolute;display:flex;gap:10px;align-items:center;background:var(--bg);color:var(--text);border:1px solid var(--strong);padding:10px 14px;font-size:13px;line-height:1.3;max-width:210px}
 .float b{display:block;font-size:14px}
 .float.a{top:6%;right:4%}.float.b{bottom:6%;left:4%}
-.float svg{color:var(--forest)}
+.float svg{color:var(--accent-dark)}
 @media(min-width:1024px){.hero{grid-template-columns:1.1fr .9fr;padding:72px 0 96px}}
 /* grids */
 .g3{grid-template-columns:1fr}
@@ -111,52 +117,64 @@ a.card:hover .more svg{transform:translateX(4px)}
 @media(min-width:768px) and (max-width:1099px){.cat.wide{grid-column:span 3}}
 .steps li{list-style:none;position:relative}
 .steps{padding:0;margin:0}
-.num{font:800 44px Manrope,sans-serif;color:var(--sage);line-height:1}
+.num{font:700 48px Space Grotesk,sans-serif;color:var(--accent);line-height:1}
 .two{display:grid;gap:36px;align-items:center}
 @media(min-width:1024px){.two{grid-template-columns:1fr 1fr;gap:64px}}
 .ben{list-style:none;padding:0;margin:24px 0 28px;display:grid;gap:12px}
 .ben li{display:flex;gap:12px;align-items:center;font-weight:500}
-.ben .ic{width:36px;height:36px;margin:0;border-radius:10px}
-.mapbox{border:1px solid var(--border);border-radius:24px;overflow:hidden;background:var(--card)}
+.ben .ic{width:36px;height:36px;margin:0}
+.mapbox{border:1px solid var(--strong);background:var(--card)}
 .mapbox svg.m{display:block;width:100%;height:auto}
 .cap{padding:10px 16px;font-size:13px;color:var(--muted);border-top:1px solid var(--border);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.thumb{aspect-ratio:4/3;border-radius:12px;background:var(--soft);display:grid;place-items:center;color:var(--forest);margin-bottom:14px}
+.thumb{aspect-ratio:4/3;border-radius:0;background:var(--sage);display:grid;place-items:center;color:var(--text);margin-bottom:14px}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;font-size:13px}
-.tag{padding:3px 10px;border:1px solid var(--border);border-radius:8px;color:var(--muted)}
-.tag.free{background:var(--soft);color:var(--forest);font-weight:600;border-color:transparent}
-.demo{display:inline-block;font-size:13px;font-weight:600;color:var(--muted);border:1px dashed var(--muted);border-radius:8px;padding:4px 10px;margin-bottom:20px}
-.feature{background:var(--soft);border-radius:28px;padding:28px}
+.tag{padding:2px 8px;border:1px solid var(--border);border-radius:0;color:var(--text);font:500 11px IBM Plex Mono,monospace;letter-spacing:.05em;text-transform:uppercase}
+.tag.free{background:var(--strong);color:var(--bg);border-color:var(--strong)}
+.demo{display:inline-block;font:500 12px IBM Plex Mono,monospace;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);border:1px dashed var(--muted);padding:4px 10px;margin-bottom:20px}
+.feature{background:var(--sage);border:1px solid var(--strong);border-radius:0;padding:28px}
 @media(min-width:1024px){.feature{padding:56px}}
-.alt .feature{background:var(--card);border:1px solid var(--border)}
-.final{background:#245C42;color:#fff;border-radius:28px;padding:48px 24px;text-align:center;position:relative;overflow:hidden}
-.final h2{color:#fff;font-size:clamp(28px,4.4vw,44px);font-weight:800;max-width:760px;margin:0 auto 14px;position:relative}
-.final p{color:#E5EEE2;position:relative}
-.final .cta{justify-content:center;position:relative}
-.final svg.ring{position:absolute;right:-80px;top:-80px;width:300px;opacity:.15;pointer-events:none}
-footer{background:var(--deep);color:#DCE8DF;padding:56px 0 28px;margin-top:0}
-:root[data-theme=dark] footer{background:#0A1812}
-footer .logo,footer .logo span{color:#fff}
-footer h3{color:#fff;font-size:15px;margin-bottom:12px}
+.alt .feature{background:var(--card)}
+.final{background:#192C35;color:#F4F1E8;border:0;border-radius:0;padding:56px 24px;text-align:left;position:relative;overflow:hidden}
+.final h2{color:#F4F1E8;font-size:clamp(30px,5vw,60px);font-weight:700;max-width:820px;margin:0 0 14px;position:relative}
+.final p{color:#D8DFCF;position:relative}
+.final .cta{justify-content:flex-start;position:relative}
+.final svg.ring{position:absolute;right:-60px;top:-60px;width:320px;opacity:.9;pointer-events:none}
+footer{background:#192C35;color:#F4F1E8;padding:56px 0 28px;border-top:4px solid var(--accent)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) footer{background:#0A1419}}:root[data-theme=dark] footer{background:#0A1419}
+footer .logo,footer .logo span{color:#F4F1E8}
+footer h3{color:#F4F1E8;font:500 12px IBM Plex Mono,monospace;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
 footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:15px}
 footer a:hover{text-decoration:underline}
 footer .cols{display:grid;gap:32px;grid-template-columns:1fr}
 @media(min-width:640px){footer .cols{grid-template-columns:1fr 1fr}}
 @media(min-width:1024px){footer .cols{grid-template-columns:1.4fr 1fr 1fr 1fr}}
-footer .small{font-size:13px;color:#B9CBBE;margin-top:32px;padding-top:20px;border-top:1px solid rgba(255,255,255,.15);display:grid;gap:8px}
+footer .small{font-size:13px;color:#B7C2C5;margin-top:32px;padding-top:20px;border-top:1px solid #40545D;display:grid;gap:8px}
 .ph{padding:72px 0;min-height:60vh}
 .ph .card{max-width:640px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+.sn{display:block;font:500 12px IBM Plex Mono,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.conn{gap:0;border-top:1px solid var(--strong);border-left:1px solid var(--strong)}
+.conn>*{border:0;border-right:1px solid var(--strong);border-bottom:1px solid var(--strong);border-radius:0;background:var(--card)}
+.conn>a.card:hover{background:var(--sage)}
+.strip{background:#E46B35;color:#192C35;border-top:1px solid #192C35;border-bottom:0;padding:14px 0;overflow:hidden}
+.strip .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;font:700 clamp(18px,3vw,30px) Space Grotesk,sans-serif;letter-spacing:-.02em;text-transform:uppercase}
+.strip svg{width:32px;height:32px;flex:none}
+.hero{grid-template-columns:1fr}
+.hero .lead{border-left:4px solid var(--accent);padding-left:16px}
+.mo-home{border-radius:0}
+@media(min-width:1024px){.hero{grid-template-columns:1.25fr .75fr}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header id="hdr"><div class="wrap bar">
- <a class="logo" href="#home" aria-label="reLaak — home"><svg class="i" style="width:30px;height:30px" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-dasharray="40 16"/><circle cx="12" cy="11" r="2.5" fill="currentColor"/><path d="M12 13.5V18"/></svg><span>reLaak.</span></a>
+ <a class="logo" href="#home" aria-label="reLaak — home"><svg class="i" style="width:30px;height:30px" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 00-14-5.3L4 9"/><path d="M4 4v5h5"/><path d="M4 12a8 8 0 0014 5.3L20 15"/><path d="M20 20v-5h-5"/></svg><span>reLaak<i class="dot">.</i></span></a>
  <nav class="links" aria-label="Main" id="nav-d"></nav>
  <div class="right">
   <div class="lang"><button id="langb" aria-haspopup="true" aria-expanded="false" aria-label="Language: English"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 010 20 15 15 0 010-20"/></svg>EN<svg class="i" style="width:16px;height:16px" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
    <ul id="langl" hidden><li>English — EN</li><li style="color:var(--muted)">Nederlands — NL<small>Not available yet</small></li></ul></div>
-  <a class="btn sm" href="#donate">Find where to donate</a>
+  <a class="btn sm" href="#donate">Find where to donate <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
   <button class="menu-btn" id="mb" aria-label="Open menu" aria-expanded="false" aria-controls="panel"></button>
  </div></div>
  <div id="panel" hidden role="dialog" aria-label="Menu"><nav id="nav-m" aria-label="Mobile" style="display:grid;gap:4px"></nav><a class="btn" href="#donate">Find where to donate</a></div>
@@ -164,10 +182,10 @@ footer .small{font-size:13px;color:#B9CBBE;margin-top:32px;padding-top:20px;bord
 <main id="main" tabindex="-1"></main>
 <footer><div class="wrap">
  <div class="cols">
-  <div><a class="logo" href="#home"><span>reLaak.</span></a><p style="margin:12px 0;max-width:300px">Making local reuse easier and helping usable household items stay in circulation.</p><p style="font-size:14px">Rooted in Laak. Connecting The Hague.</p></div>
+  <div><a class="logo" href="#home" aria-label="reLaak — home"><span>reLaak<i class="dot">.</i></span></a><p style="margin:12px 0;max-width:300px">Making local reuse easier and helping usable household items stay in circulation.</p><p style="font-size:14px">Rooted in Laak. Connecting The Hague.</p></div>
   <div><h3>Explore</h3><ul><li><a href="#home">Home</a></li><li><a href="#donate">Donate</a></li><li><a href="#map">Reuse Map</a></li><li><a href="#exchange">Community Exchange</a></li><li><a href="#move-out">Move-Out Planner</a></li></ul></div>
   <div><h3>About ReLaak</h3><ul><li><a href="#about">Our Mission</a></li><li><a href="#impact">Sustainability &amp; Impact</a></li><li><a href="#about">About ReLaak</a></li><li><a href="#about">Data Sources</a></li></ul></div>
-  <div><h3>Get involved</h3><ul><li><a href="#feedback">Provide Feedback</a></li><li><a href="#feedback">Suggest a Reuse Location</a></li><li><a href="#feedback">Contact</a></li></ul></div>
+  <div><h3>Get involved</h3><ul><li><a href="#F8E1D4ck">Provide Feedback</a></li><li><a href="#F8E1D4ck">Suggest a Reuse Location</a></li><li><a href="#F8E1D4ck">Contact</a></li></ul></div>
  </div>
  <div class="small"><p>© <span id="yr"></span> ReLaak. All rights reserved.</p><p>Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>. Location information may be incomplete or out of date; contact organisations before visiting.</p></div>
 </div></footer>
@@ -189,35 +207,28 @@ const catName=id=>(CATS.find(c=>c[0]===id)||[])[1];
 const bar=(arr,cur)=>arr.map(([r,l])=>`<a ${nav==='m'?'class="l"':''} href="#${r}" ${r===cur?'aria-current="page"':''}>${l}</a>`).join('');
 let nav='d';
 const S={};
-S.hero=`<div class="wrap hero"><div><span class="pill">${ic('pin','width:16px;height:16px')}Made for Laak, The Hague</span>
+S.strip=`<div class="strip" aria-hidden="true"><div class="wrap"><span>Less waste. More life.</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 00-14-5.3L4 9"/><path d="M4 4v5h5"/><path d="M4 12a8 8 0 0014 5.3L20 15"/><path d="M20 20v-5h-5"/></svg></div></div>`;
+S.hero=`<div class="wrap hero"><div><span class="pill">${ic('pin','width:16px;height:16px')}The Hague / Local reuse network</span>
 <h1>Give your items a <em>second life.</em></h1>
 <p class="lead">Find local places to donate, share and redistribute the household items you no longer need. Make reuse easier and help build a more circular Laak.</p>
-<div class="cta"><a class="btn" href="#donate">Find where to donate ${ic('arrow')}</a><a class="btn sec" href="#map">${ic('map')}Explore the reuse map</a></div>
+<div class="cta"><a class="btn acc" href="#donate">Find where to donate ${ic('arrow')}</a><a class="btn sec" href="#map">Explore the reuse map ${ic('arrow')}</a></div>
 <p class="reassure">${ic('rec','color:var(--forest)')}Local opportunities. Simple steps. More items in circulation.</p></div>
-<div class="visual" role="img" aria-label="Illustration of reusable household items: a moving box with books and a mug, a table lamp and a plant pot">
-<svg class="scene" viewBox="0 0 400 400" aria-hidden="true"><ellipse cx="200" cy="350" rx="170" ry="16" fill="#A9C3A4" opacity=".5"/>
-<rect x="30" y="300" width="340" height="14" rx="4" fill="#C9A97A"/><rect x="50" y="314" width="10" height="40" fill="#B08F5E"/><rect x="340" y="314" width="10" height="40" fill="#B08F5E"/>
-<path d="M60 220h170v80H60z" fill="#D9B98A"/><path d="M60 220l20-26h130l20 26z" fill="#E6CB9F"/><rect x="120" y="244" width="50" height="8" rx="4" fill="#B08F5E"/>
-<rect x="76" y="168" width="14" height="52" fill="#245C42"/><rect x="92" y="176" width="14" height="44" fill="#E5B76A"/><rect x="108" y="164" width="14" height="56" fill="#59675F"/><rect x="124" y="180" width="14" height="40" fill="#A9C3A4"/>
-<g><rect x="156" y="182" width="42" height="38" rx="6" fill="#fff"/><path d="M198 192h10a8 8 0 010 16h-10" fill="none" stroke="#fff" stroke-width="6"/><rect x="156" y="182" width="42" height="8" rx="4" fill="#E5EEE2"/></g>
-<path d="M270 300l10-18h40l10 18z" fill="#C4694A" opacity=".0"/>
-<rect x="288" y="278" width="40" height="22" fill="#163D2B"/><rect x="304" y="220" width="8" height="58" fill="#163D2B"/><path d="M270 150h72l18 70h-108z" fill="#E5B76A"/><path d="M270 150h72l4 18h-80z" fill="#EFCB8C"/>
-<rect x="190" y="260" width="48" height="40" rx="4" fill="#fff" opacity=".0"/>
-<path d="M232 300h56l-6 -34h-44z" fill="#C4694A"/><path d="M260 266c-16-24-30-26-34-48 18 4 32 20 34 48zM260 266c14-26 28-30 38-46-20 0-36 18-38 46z" fill="#245C42"/></svg>
+<div class="visual" role="img" aria-label="Geometric illustration of reusable household items: books, a mug and a table lamp with a circular arrow">
+<svg class="scene" viewBox="0 0 400 400" aria-hidden="true"><rect width="400" height="400" fill="#192C35"/><g stroke="#F4F1E8" stroke-opacity=".12"><path d="M0 100h400M0 200h400M0 300h400M100 0v400M200 0v400M300 0v400"/></g><circle cx="270" cy="130" r="78" fill="none" stroke="#E46B35" stroke-width="10" stroke-dasharray="360 130"/><path d="M322 62l30 20-34 10z" fill="#E46B35"/><rect x="40" y="290" width="320" height="10" fill="#F4F1E8"/><rect x="60" y="210" width="26" height="80" fill="#D8DFCF"/><rect x="88" y="226" width="22" height="64" fill="#E46B35"/><rect x="112" y="198" width="28" height="92" fill="#F4F1E8"/><rect x="170" y="238" width="60" height="52" fill="#F4F1E8"/><path d="M230 252h18a14 14 0 010 28h-18" fill="none" stroke="#F4F1E8" stroke-width="9"/><rect x="170" y="238" width="60" height="10" fill="#D8DFCF"/><rect x="288" y="278" width="52" height="12" fill="#D8DFCF"/><rect x="311" y="196" width="6" height="82" fill="#D8DFCF"/><path d="M282 150h64l24 50h-112z" fill="#E46B35"/></svg>
 <div class="float a">${ic('pin')}<span><b>Discover local reuse</b>Find opportunities near you.</span></div>
 <div class="float b">${ic('pkg')}<span><b>Ready for a second life</b>Give useful items a new home.</span></div></div></div>`;
-S.quick=`<section class="alt"><div class="wrap"><div class="head"><h2>What would you like to do?</h2><p>Choose the option that best fits your needs.</p></div><div class="grid g3">${[['donate','pkg','Donate an item','Find local organizations and reuse locations that may accept the household items you no longer need.','Find a donation point'],['exchange','rep','Give or find an item','Explore opportunities to share usable household items with other people in your local community.','Explore exchange'],['map','pin','Explore nearby reuse','Discover reuse locations across The Hague and surrounding areas on an interactive map.','Open the map']].map(c=>`<a class="card" href="#${c[0]}"><div class="ic">${ic(c[1],'width:24px;height:24px')}</div><h3 style="font-size:21px;margin-bottom:8px">${c[2]}</h3><p style="color:var(--muted)">${c[3]}</p><span class="more">${c[4]}${ic('arrow')}</span></a>`).join('')}</div></div></section>`;
-S.cats=`<section><div class="wrap"><div class="head"><h2>What are you giving a second life?</h2><p>Select an item category to discover suitable local reuse options.</p></div><div class="grid cats">${CATS.map((c,i)=>`<a class="card cat ${i===6?'wide':''}" href="#donate" data-cat="${c[0]}"><div class="ic">${ic(c[2],'width:24px;height:24px')}</div><h3>${c[1]}</h3><p>${c[3]}</p></a>`).join('')}</div><p style="margin-top:24px"><a class="more" href="#donate" data-cat="">Not sure where your item belongs? ${ic('arrow')}</a></p></div></section>`;
-S.how=`<section class="alt"><div class="wrap"><div class="head"><h2>A second life in three simple steps.</h2><p>Redistributing your household items can be easier than you think.</p></div><ol class="grid g3 steps">${[['01','pkg','Choose your item','Select the type of household item you no longer need.'],['02','pin','Find a local opportunity','Discover relevant donation locations or community redistribution options.'],['03','rep','Pass it on','Follow the instructions and give your item the opportunity to be used again.']].map(s=>`<li class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px"><span class="num">${s[0]}</span><span class="ic" style="margin:0">${ic(s[1],'width:24px;height:24px')}</span></div><h3 style="font-size:20px;margin-bottom:8px">${s[2]}</h3><p style="color:var(--muted)">${s[3]}</p></li>`).join('')}</ol></div></section>`;
-S.map=`<section><div class="wrap two"><div><h2 class="t">Reuse opportunities closer to home.</h2><p style="color:var(--muted);margin-top:14px">Discover local second-hand shops, donation locations and community reuse initiatives across The Hague and the surrounding areas. Explore where opportunities are located and find practical information before visiting.</p><ul class="ben">${[['pin','Discover nearby reuse locations'],['list','Explore different types of reuse opportunities'],['check','Plan your next donation']].map(b=>`<li><span class="ic">${ic(b[0])}</span>${b[1]}</li>`).join('')}</ul><a class="btn" href="#map">Explore the reuse map</a></div>
-<figure class="mapbox" style="margin:0"><svg class="m" viewBox="0 0 480 340" role="img" aria-label="Schematic illustration of a neighborhood map with streets, a canal, a park and location markers"><rect width="480" height="340" fill="#EEF3EA"/><rect x="300" y="30" width="150" height="100" rx="14" fill="#CFE0C9"/><path d="M-10 250C120 220 240 280 490 230" stroke="#BFD8E2" stroke-width="26" fill="none"/><g stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round"><path d="M0 120h480M0 190h480M90 0v340M200 0v340M310 0v340M410 0v340"/></g><g stroke="#DDE5DA" stroke-width="2" fill="none"><path d="M0 120h480M0 190h480M90 0v340M200 0v340M310 0v340M410 0v340"/></g><text x="318" y="86" font-size="12" fill="#59675F" font-family="Inter,sans-serif">Park</text><text x="30" y="212" font-size="12" fill="#59675F" font-family="Inter,sans-serif">Canal</text><text x="214" y="108" font-size="13" font-weight="600" fill="#203229" font-family="Inter,sans-serif">Laak</text>
-<g fill="#245C42"><circle cx="150" cy="150" r="9"/><circle cx="255" cy="75" r="9"/><circle cx="360" cy="160" r="9"/><circle cx="130" cy="290" r="9"/></g><g fill="#fff"><circle cx="150" cy="150" r="3.5"/><circle cx="255" cy="75" r="3.5"/><circle cx="360" cy="160" r="3.5"/><circle cx="130" cy="290" r="3.5"/></g></svg>
+S.quick=`<section class="alt"><div class="wrap"><div class="head"><span class="sn">01 / Choose your route</span><h2>What would you like to do?</h2><p>Choose the option that best fits your needs.</p></div><div class="grid g3 conn">${[['donate','pkg','Donate an item','Find local organizations and reuse locations that may accept the household items you no longer need.','Find a donation point'],['exchange','rep','Give or find an item','Explore opportunities to share usable household items with other people in your local community.','Explore exchange'],['map','pin','Explore nearby reuse','Discover reuse locations across The Hague and surrounding areas on an interactive map.','Open the map']].map((c,i)=>`<a class="card" href="#${c[0]}"><span class="sn">0${i+1} / ${c[0].toUpperCase()}</span><div class="ic">${ic(c[1],'width:24px;height:24px')}</div><h3 style="font-size:22px;margin-bottom:8px">${c[2]}</h3><p style="color:var(--muted)">${c[3]}</p><span class="more">${c[4]}${ic('arrow')}</span></a>`).join('')}</div></div></section>`;
+S.cats=`<section><div class="wrap"><div class="head"><span class="sn">02 / Household items</span><h2>What are you giving a second life?</h2><p>Select an item category to discover suitable local reuse options.</p></div><div class="grid cats conn">${CATS.map((c,i)=>`<a class="card cat ${i===6?'wide':''}" href="#donate" data-cat="${c[0]}"><div class="ic">${ic(c[2],'width:24px;height:24px')}</div><h3>${c[1]}</h3><p>${c[3]}</p></a>`).join('')}</div><p style="margin-top:24px"><a class="more" href="#donate" data-cat="">Not sure where your item belongs? ${ic('arrow')}</a></p></div></section>`;
+S.how=`<section class="alt"><div class="wrap"><div class="head"><span class="sn">03 / Process</span><h2>A second life in three simple steps.</h2><p>Redistributing your household items can be easier than you think.</p></div><ol class="grid g3 steps conn">${[['01','pkg','Choose your item','Select the type of household item you no longer need.'],['02','pin','Find a local opportunity','Discover relevant donation locations or community redistribution options.'],['03','rep','Pass it on','Follow the instructions and give your item the opportunity to be used again.']].map(s=>`<li class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px"><span class="num">${s[0]}</span><span class="ic" style="margin:0">${ic(s[1],'width:24px;height:24px')}</span></div><h3 style="font-size:20px;margin-bottom:8px">${s[2]}</h3><p style="color:var(--muted)">${s[3]}</p></li>`).join('')}</ol></div></section>`;
+S.map=`<section><div class="wrap two"><div><span class="sn">04 / Reuse map</span><h2 class="t">Reuse opportunities closer to home.</h2><p style="color:var(--muted);margin-top:14px">Discover local second-hand shops, donation locations and community reuse initiatives across The Hague and the surrounding areas. Explore where opportunities are located and find practical information before visiting.</p><ul class="ben">${[['pin','Discover nearby reuse locations'],['list','Explore different types of reuse opportunities'],['check','Plan your next donation']].map(b=>`<li><span class="ic">${ic(b[0])}</span>${b[1]}</li>`).join('')}</ul><a class="btn" href="#map">Explore the reuse map</a></div>
+<figure class="mapbox" style="margin:0"><svg class="m" viewBox="0 0 480 340" role="img" aria-label="Schematic illustration of a neighborhood map with streets, a canal, a park and location markers"><rect width="480" height="340" fill="#E8E9E4"/><rect x="300" y="30" width="150" height="100" rx="14" fill="#D8DFCF"/><path d="M-10 250C120 220 240 280 490 230" stroke="#BFD8E2" stroke-width="26" fill="none"/><g stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round"><path d="M0 120h480M0 190h480M90 0v340M200 0v340M310 0v340M410 0v340"/></g><g stroke="#B9C1BC" stroke-width="2" fill="none"><path d="M0 120h480M0 190h480M90 0v340M200 0v340M310 0v340M410 0v340"/></g><text x="318" y="86" font-size="12" fill="#58666C" font-family="IBM Plex Sans,sans-serif">Park</text><text x="30" y="212" font-size="12" fill="#58666C" font-family="IBM Plex Sans,sans-serif">Canal</text><text x="214" y="108" font-size="13" font-weight="600" fill="#192C35" font-family="IBM Plex Sans,sans-serif">Laak</text>
+<g fill="#E46B35"><circle cx="150" cy="150" r="9"/><circle cx="255" cy="75" r="9"/><circle cx="360" cy="160" r="9"/><circle cx="130" cy="290" r="9"/></g><g fill="#192C35"><circle cx="150" cy="150" r="3.5"/><circle cx="255" cy="75" r="3.5"/><circle cx="360" cy="160" r="3.5"/><circle cx="130" cy="290" r="3.5"/></g></svg>
 <figcaption class="cap"><span><b>Illustrative map preview.</b></span><span>Markers are not real locations.</span></figcaption></figure></div></section>`;
-S.exch=()=>`<section class="alt"><div class="wrap"><div class="head"><h2>Someone nearby might need what you no longer do.</h2><p>Give useful household items a new home by connecting with other people in your local community.</p></div><span class="demo">Example listings.</span><div class="grid g3">${(()=>{try{return window.ReExchange?ReExchange.homeCards(CATS):''}catch(e){console.error('Exchange preview failed',e);return '<p class="mp-msg">Example listings are unavailable right now.</p>'}})()}</div><div class="cta"><a class="btn" href="#exchange">Explore community exchange</a><a class="btn sec" href="#exchange?action=create">Give away an item</a></div></div></section>`;
-S.move=()=>`<section><div class="wrap"><div class="feature two"><div><h2 class="t">Moving out soon?</h2><p style="color:var(--muted);margin-top:14px">Don’t leave useful household items behind. Create a personalised move-out plan, organise your belongings and find the best ways to redistribute them before you leave.</p>${(()=>{try{return window.ReMoveOut?ReMoveOut.homeSummary():''}catch(e){console.error(e);return ''}})()}<ul class="ben">${['Organize the items you no longer need.','Discover suitable local reuse opportunities.','Plan your donations before moving day.'].map(b=>`<li><span class="ic">${ic('check')}</span>${b}</li>`).join('')}</ul><a class="btn" href="#move-out">${(()=>{try{return window.ReMoveOut&&ReMoveOut.hasPlan()?'Continue my move-out plan':'Start my move-out plan'}catch(e){return 'Start my move-out plan'}})()}</a></div>
-<div class="thumb" style="aspect-ratio:5/4;margin:0;border-radius:20px;background:var(--bg)" role="img" aria-label="Illustration of a moving box ready for donation"><svg viewBox="0 0 300 240" width="80%" aria-hidden="true"><rect x="40" y="110" width="150" height="100" fill="#D9B98A"/><path d="M40 110l16-24h118l16 24z" fill="#E6CB9F"/><rect x="82" y="128" width="48" height="8" rx="4" fill="#B08F5E"/><rect x="62" y="64" width="14" height="46" fill="#245C42"/><rect x="78" y="72" width="14" height="38" fill="#E5B76A"/><rect x="94" y="58" width="14" height="52" fill="#59675F"/><rect x="200" y="150" width="70" height="60" fill="#C9A97A"/><rect x="200" y="150" width="70" height="12" fill="#E6CB9F"/></svg></div></div></div></section>`;
-S.impact=`<section class="alt"><div class="wrap"><div class="head"><h2>Small actions. A more circular neighborhood.</h2><p>Keeping usable household items in circulation can help prevent unnecessary waste, improve access to everyday goods and strengthen local reuse opportunities.</p></div><div class="grid g3">${[['rec','Prevent unnecessary waste','Give usable objects another opportunity before considering disposal.'],['users','Make reuse more accessible','Help people discover affordable or free alternatives to buying new household items.'],['rep','Support local circularity','Connect people and existing reuse initiatives within the neighborhood.']].map(p=>`<div class="card"><div class="ic">${ic(p[0],'width:24px;height:24px')}</div><h3 style="font-size:20px;margin-bottom:8px">${p[1]}</h3><p style="color:var(--muted)">${p[2]}</p></div>`).join('')}</div><p style="margin-top:20px;color:var(--muted);font-size:15px">Pilot measurements will be available after testing.</p><p><a class="more" href="#impact">Learn more about our impact ${ic('arrow')}</a></p></div></section>`;
-S.final=`<section><div class="wrap"><div class="final"><svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="none" stroke="#fff" stroke-width="6"/><circle cx="50" cy="50" r="24" fill="none" stroke="#fff" stroke-width="4"/></svg><h2>Your unwanted item could be someone else’s next essential.</h2><p>Take the first step towards giving your household items a second life.</p><div class="cta"><a class="btn light" href="#donate">Find where to donate</a><a class="btn ghost" href="#map">Explore local reuse</a></div></div></div></section>`;
+S.exch=()=>`<section class="alt"><div class="wrap"><div class="head"><span class="sn">05 / Community exchange</span><h2>Someone nearby might need what you no longer do.</h2><p>Give useful household items a new home by connecting with other people in your local community.</p></div><span class="demo">Example listings.</span><div class="grid g3">${(()=>{try{return window.ReExchange?ReExchange.homeCards(CATS):''}catch(e){console.error('Exchange preview failed',e);return '<p class="mp-msg">Example listings are unavailable right now.</p>'}})()}</div><div class="cta"><a class="btn" href="#exchange">Explore community exchange ${ic('arrow')}</a><a class="btn acc" href="#exchange?action=create">Give away an item</a></div></div></section>`;
+S.move=()=>`<section><div class="wrap"><div class="feature two"><div><span class="sn">06 / Move-out planner</span><h2 class="t">Moving out soon?</h2><p style="color:var(--muted);margin-top:14px">Don’t leave useful household items behind. Create a personalised move-out plan, organise your belongings and find the best ways to redistribute them before you leave.</p>${(()=>{try{return window.ReMoveOut?ReMoveOut.homeSummary():''}catch(e){console.error(e);return ''}})()}<ul class="ben">${['Organize the items you no longer need.','Discover suitable local reuse opportunities.','Plan your donations before moving day.'].map(b=>`<li><span class="ic">${ic('check')}</span>${b}</li>`).join('')}</ul><a class="btn acc" href="#move-out">${(()=>{try{return window.ReMoveOut&&ReMoveOut.hasPlan()?'Continue my move-out plan':'Start my move-out plan'}catch(e){return 'Start my move-out plan'}})()}</a></div>
+<div class="thumb" style="aspect-ratio:5/4;margin:0;border-radius:0;background:var(--bg)" role="img" aria-label="Illustration of a moving box ready for donation"><svg viewBox="0 0 300 240" width="80%" aria-hidden="true"><rect x="40" y="110" width="150" height="100" fill="#D9B98A"/><path d="M40 110l16-24h118l16 24z" fill="#E6CB9F"/><rect x="82" y="128" width="48" height="8" rx="4" fill="#B08F5E"/><rect x="62" y="64" width="14" height="46" fill="#192C35"/><rect x="78" y="72" width="14" height="38" fill="#E46B35"/><rect x="94" y="58" width="14" height="52" fill="#58666C"/><rect x="200" y="150" width="70" height="60" fill="#C9A97A"/><rect x="200" y="150" width="70" height="12" fill="#E6CB9F"/></svg></div></div></div></section>`;
+S.impact=`<section class="alt"><div class="wrap"><div class="head"><span class="sn">07 / Circular city</span><h2>Small actions. A more circular neighborhood.</h2><p>Keeping usable household items in circulation can help prevent unnecessary waste, improve access to everyday goods and strengthen local reuse opportunities.</p></div><div class="grid g3 conn">${[['rec','Prevent unnecessary waste','Give usable objects another opportunity before considering disposal.'],['users','Make reuse more accessible','Help people discover affordable or free alternatives to buying new household items.'],['rep','Support local circularity','Connect people and existing reuse initiatives within the neighborhood.']].map(p=>`<div class="card"><div class="ic">${ic(p[0],'width:24px;height:24px')}</div><h3 style="font-size:20px;margin-bottom:8px">${p[1]}</h3><p style="color:var(--muted)">${p[2]}</p></div>`).join('')}</div><p style="margin-top:20px;color:var(--muted);font-size:15px">Pilot measurements will be available after testing.</p><p><a class="more" href="#impact">Learn more about our impact ${ic('arrow')}</a></p></div></section>`;
+S.final=`<section><div class="wrap"><div class="final"><svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="none" stroke="#E46B35" stroke-width="6" stroke-dasharray="190 62"/><circle cx="50" cy="50" r="24" fill="none" stroke="#F4F1E8" stroke-opacity=".4" stroke-width="2"/></svg><span class="sn" style="color:#E46B35">A city in circulation</span><h2>Your unwanted item could be someone else’s next essential.</h2><p>Take the first step towards giving your household items a second life.</p><div class="cta"><a class="btn light" href="#donate">Find where to donate ${ic('arrow')}</a><a class="btn ghost" href="#map">Explore local reuse</a></div></div></div></section>`;
 function render(){
  const [raw,qs]=(location.hash.slice(1)||'home').split('?'),P=new URLSearchParams(qs||''),r=(PH[raw]||['home','map','donate','exchange','move-out'].includes(raw))?raw:'home';
  const m=document.getElementById('main');
@@ -225,7 +236,7 @@ function render(){
  if(window.ReDonate)ReDonate.destroy();
  if(window.ReExchange)ReExchange.destroy();
  if(window.ReMoveOut)ReMoveOut.destroy(); // always tear down any Leaflet instance before replacing the DOM
- if(r==='home'){m.innerHTML=S.hero+S.quick+S.cats+S.how+S.map+S.exch()+S.move()+S.impact+S.final;document.title='ReLaak — Give Your Household Items a Second Life'}
+ if(r==='home'){m.innerHTML=S.hero+S.strip+S.quick+S.cats+S.how+S.map+S.exch()+S.move()+S.impact+S.final;document.title='ReLaak — Give Your Household Items a Second Life'}
  else if(r==='map'){m.innerHTML=ReMap.html();document.title='Reuse map — ReLaak';
   if(window.L)ReMap.init(m,CATS,{loc:P.get('loc')||''});else m.querySelector('#msg').textContent='The map library could not be loaded. Check your connection.'}
  else if(r==='donate'){m.innerHTML=ReDonate.html();document.title='Find where to donate — ReLaak';ReDonate.init(m,CATS,{cat:P.get('category')||sel.cat,mo:P.get('from')==='moveout'?P.get('mo'):''})}

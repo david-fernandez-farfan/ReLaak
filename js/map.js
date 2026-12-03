@@ -2,12 +2,12 @@
 (function () {
   const START = { center: [52.0705, 4.3007], zoom: 12 }; // fallback overview of The Hague
   const TYPES = {
-    'second-hand': { label: 'Second-hand shops', color: '#245C42', glyph: 'S' },
+    'second-hand': { label: 'Second-hand shops', color: '#192C35', glyph: 'S' },
     charity: { label: 'Charity shops', color: '#7A4B2A', glyph: 'C' },
-    donation: { label: 'Donation points', color: '#2F6DB5', glyph: 'D' },
-    sharing: { label: 'Community sharing spaces', color: '#B7791F', glyph: 'G' },
+    donation: { label: 'Donation points', color: '#285D82', glyph: 'D' },
+    sharing: { label: 'Community sharing spaces', color: '#C65325', glyph: 'G' },
     'reuse-centre': { label: 'Reuse centers', color: '#7B4FA3', glyph: 'R' },
-    other: { label: 'Other reuse initiatives', color: '#59675F', glyph: '?' }
+    other: { label: 'Other reuse initiatives', color: '#58666C', glyph: '?' }
   };
   let map, st, root, cats = [], onResize;
 
@@ -105,7 +105,7 @@
       navigator.geolocation.getCurrentPosition(p => {
         st.user = { lat: p.coords.latitude, lng: p.coords.longitude }; // kept in memory only
         if (st.me) st.me.remove();
-        st.me = L.layerGroup([L.circle(st.user, { radius: p.coords.accuracy, color: '#2F6DB5', weight: 1, fillOpacity: .1 }), L.circleMarker(st.user, { radius: 7, color: '#fff', weight: 2, fillColor: '#2F6DB5', fillOpacity: 1 }).bindPopup('You are here')]).addTo(map);
+        st.me = L.layerGroup([L.circle(st.user, { radius: p.coords.accuracy, color: '#285D82', weight: 1, fillOpacity: .1 }), L.circleMarker(st.user, { radius: 7, color: '#fff', weight: 2, fillColor: '#285D82', fillOpacity: 1 }).bindPopup('You are here')]).addTo(map);
         map.setView(st.user, 15); $('msg').textContent = ''; refresh();
       }, () => { $('msg').textContent = 'Location permission was denied or unavailable. You can still search and browse the map.'; }, { timeout: 10000 });
     });
