@@ -1,0 +1,518 @@
+{
+  "schemaVersion": 1,
+  "lastUpdated": "2026-12-04",
+  "events": [
+    {
+      "id": "thuas-free-furniture-2026-09-15",
+      "title": "Free Furniture Festival",
+      "category": "furniture",
+      "description": "Students could pick up reusable furniture and household items for their rooms on a first-come basis.",
+      "tags": [
+        "students",
+        "furniture",
+        "move-in"
+      ],
+      "city": "The Hague",
+      "timezone": "Europe/Amsterdam",
+      "scheduleType": "single",
+      "publicationStatus": "published",
+      "verificationStatus": "verified",
+      "lastVerified": "2026-12-04",
+      "sourceTitle": "Study in The Hague",
+      "sourceUrl": "https://www.studyinthehague.com/index.php?menu=&route=cms%2Fpage",
+      "cost": {
+        "type": "free"
+      },
+      "registration": {
+        "required": null
+      },
+      "startDateTime": "2026-09-15T11:00:00+02:00",
+      "endDateTime": "2026-09-15T14:00:00+02:00",
+      "venue": "The Hague University of Applied Sciences",
+      "address": "Johanna Westerdijkplein",
+      "organiser": "Hi The Hague and partners",
+      "audience": [
+        "Students"
+      ],
+      "opportunities": [
+        {
+          "type": "receive",
+          "items": [
+            "furniture"
+          ]
+        }
+      ],
+      "organiserUrl": "https://www.thuas.com/about-thuas/new-life-old-furniture-thuas"
+    },
+    {
+      "id": "vadercentrum-2026-12-07",
+      "title": "Repair Café Vadercentrum",
+      "category": "repair",
+      "description": "Local volunteers can help repair broken electronics, clothing and bicycles.",
+      "tags": [
+        "Laak",
+        "clothing",
+        "bicycles",
+        "electronics"
+      ],
+      "city": "The Hague",
+      "timezone": "Europe/Amsterdam",
+      "scheduleType": "single",
+      "publicationStatus": "published",
+      "verificationStatus": "verified",
+      "lastVerified": "2026-12-04",
+      "sourceTitle": "Heel Nederland Repareert",
+      "sourceUrl": "https://heelnederlandrepareert.nl/agenda/repair-cafe-vadercentrum/2026-12-07/",
+      "cost": {
+        "type": "free"
+      },
+      "registration": {
+        "required": null
+      },
+      "organiser": "Vadercentrum Adam",
+      "venue": "Vadercentrum",
+      "address": "Jonckbloetplein 24",
+      "postcode": "2523 AR",
+      "opportunities": [
+        {
+          "type": "repair",
+          "items": [
+            "electronics",
+            "home-decor",
+            "textiles"
+          ]
+        }
+      ],
+      "startDateTime": "2026-12-07T13:00:00+01:00",
+      "endDateTime": "2026-12-07T15:00:00+01:00"
+    },
+    {
+      "id": "vadercentrum-repair",
+      "title": "Repair Café Vadercentrum",
+      "category": "repair",
+      "description": "Volunteers in Laak help visitors fix everyday items, clothing and bicycles.",
+      "tags": [],
+      "city": "The Hague",
+      "timezone": "Europe/Amsterdam",
+      "scheduleType": "recurring",
+      "publicationStatus": "published",
+      "verificationStatus": "partial",
+      "lastVerified": "2026-12-04",
+      "sourceTitle": "Sociale Kaart Den Haag",
+      "sourceUrl": "https://socialekaartdenhaag.nl/activiteiten/repair-cafe-laakkwartier/",
+      "cost": {
+        "type": "free"
+      },
+      "registration": {
+        "required": null
+      },
+      "organiser": "Vadercentrum Adam",
+      "venue": "Vadercentrum",
+      "address": "Jonckbloetplein 24",
+      "postcode": "2523 AR",
+      "opportunities": [
+        {
+          "type": "repair",
+          "items": [
+            "electronics",
+            "home-decor",
+            "textiles"
+          ]
+        }
+      ],
+      "recurrence": {
+        "frequency": "weekly",
+        "weekdays": [
+          "MO"
+        ],
+        "localStart": "13:00",
+        "localEnd": "15:00",
+        "excludedDates": [],
+        "scheduleNotes": "Mondays, 13:00–15:00. Listings disagree on weekly versus fortnightly sessions. Holidays and school breaks may affect opening. Confirm the next session with the organiser."
+      },
+      "verificationNotes": "Venue and time agree across sources. The frequency and 14 December session could not be confirmed.",
+      "organiserUrl": "https://haagsevaders.nl/projecten/repair-cafe/"
+    },
+    {
+      "id": "weimar-repair-2026-12-19",
+      "title": "Weimar’s Repareercafé",
+      "category": "repair",
+      "description": "Neighbourhood volunteers help repair broken household devices and clothing.",
+      "tags": [
+        "clothing",
+        "appliances",
+        "repair café"
+      ],
+      "city": "The Hague",
+      "timezone": "Europe/Amsterdam",
+      "scheduleType": "single",
+      "publicationStatus": "published",
+      "verificationStatus": "verified",
+      "lastVerified": "2026-12-04",
+      "sourceTitle": "Weimar’s Wijkpaleis",
+      "sourceUrl": "https://www.weimarswijkpaleis.nl/agenda/repareercafe-dec",
+      "cost": {
+        "type": "free"
+      },
+      "registration": {
+        "required": false
+      },
+      "startDateTime": "2026-12-19T10:00:00+01:00",
+      "endDateTime": "2026-12-19T12:30:00+01:00",
+      "organiser": "Weimar’s Wijkpaleis",
+      "venue": "Weimar’s Wijkpaleis",
+      "address": "Weimarstraat 300",
+      "postcode": "2562 HS",
+      "opportunities": [
+        {
+          "type": "repair",
+          "items": [
+            "electronics",
+            "home-decor",
+            "textiles"
+          ]
+        }
+      ],
+      "featured": true
+    },
+    {
+      "id": "heldenhoek-repair-2026-12-19",
+      "title": "Repair Café Den Haag at De Heldenhoek",
+      "category": "repair",
+      "description": "Arrange a session with volunteers to repair a household appliance or a piece of clothing.",
+      "tags": [
+        "clothing",
+        "appliances",
+        "repair café"
+      ],
+      "city": "The Hague",
+      "timezone": "Europe/Amsterdam",
+      "scheduleType": "single",
+      "publicationStatus": "published",
+      "verificationStatus": "verified",
+      "lastVerified": "2026-12-04",
+      "sourceTitle": "Repair Café Den Haag",
+      "sourceUrl": "https://www.repaircafedenhaag.nl/bezoeken",
+      "cost": {
+        "type": "free"
+      },
+      "registration": {
+        "required": true,
+        "url": "https://www.repaircafedenhaag.nl/",
+        "notes": "Complete the organiser’s form. Your session is confirmed when the organisers reply."
+      },
+      "startDateTime": "2026-12-19T11:00:00+01:00",
+      "endDateTime": "2026-12-19T13:00:00+01:00",
+      "organiser": "Repair Café Den Haag",
+      "venue": "De Heldenhoek",
+      "address": "Elandstraat 88",
+      "postcode": "2513 GV",
+      "bring": "Describe the fault and include the brand and model on the registration form.",
+      "opportunities": [
+        {
+          "type": "repair",
+          "items": [
+            "electronics",
+            "home-decor",
+            "textiles"
+          ]
+        }
+      ],
+      "verificationNotes": "The organiser confirms the schedule. Heel Nederland Repareert lists the session as free."
+    },
+    {
+      "id": "nootdorp-repair-2026-12-19",
+      "title": "Repair Café Nootdorp",
+      "category": "repair",
+      "description": "Bring an item for repair and work with volunteers to see whether it can be fixed.",
+      "tags": [
+        "repair café",
+        "appliances",
+        "clothing",
+        "bicycles"
+      ],
+      "city": "Nootdorp",
+      "timezone": "Europe/Amsterdam",
+      "scheduleType": "single",
+      "publicationStatus": "published",
+      "verificationStatus": "verified",
+      "lastVerified": "2026-12-04",
+      "sourceTitle": "Repair Café Nootdorp",
+      "sourceUrl": "https://repaircafe-nootdorp.nl/reparatiedag/",
+      "cost": {
+        "type": "contribution",
+        "notes": "Repair advice and help are free. Contributions are optional."
+      },
+      "registration": {
+        "required": false,
+        "url": "https://repaircafe-nootdorp.nl/reparatiedag/?rcn_day=588",
+        "notes": "You can walk in or tell the volunteers about your repair in advance."
+      },
+      "startDateTime": "2026-12-19T10:00:00+01:00",
+      "endDateTime": "2026-12-19T12:00:00+01:00",
+      "organiser": "Stichting Repaircafé Nootdorp",
+      "venue": "Parochiehuis Bartolomeuskerk",
+      "address": "Veenweg 36",
+      "postcode": "2631 CL",
+      "bring": "Bring the item clean and take it home with you afterwards.",
+      "opportunities": [
+        {
+          "type": "repair",
+          "items": [
+            "electronics",
+            "home-decor",
+            "textiles"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nootdorp-repair-2027-01-16",
+      "title": "Repair Café Nootdorp",
+      "category": "repair",
+      "description": "Bring an item for repair and work with volunteers to see whether it can be fixed.",
+      "tags": [
+        "repair café",
+        "appliances",
+        "clothing",
+        "bicycles"
+      ],
+      "city": "Nootdorp",
+      "timezone": "Europe/Amsterdam",
+      "scheduleType": "single",
+      "publicationStatus": "published",
+      "verificationStatus": "verified",
+      "lastVerified": "2026-12-04",
+      "sourceTitle": "Repair Café Nootdorp",
+      "sourceUrl": "https://repaircafe-nootdorp.nl/reparatiedag/",
+      "cost": {
+        "type": "contribution",
+        "notes": "Repair advice and help are free. Contributions are optional."
+      },
+      "registration": {
+        "required": false,
+        "url": "https://repaircafe-nootdorp.nl/reparatiedag/?rcn_day=589",
+        "notes": "You can walk in or tell the volunteers about your repair in advance."
+      },
+      "startDateTime": "2027-01-16T10:00:00+01:00",
+      "endDateTime": "2027-01-16T12:00:00+01:00",
+      "organiser": "Stichting Repaircafé Nootdorp",
+      "venue": "Parochiehuis Bartolomeuskerk",
+      "address": "Veenweg 36",
+      "postcode": "2631 CL",
+      "bring": "Bring the item clean and take it home with you afterwards.",
+      "opportunities": [
+        {
+          "type": "repair",
+          "items": [
+            "electronics",
+            "home-decor",
+            "textiles"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nootdorp-repair-2027-02-20",
+      "title": "Repair Café Nootdorp",
+      "category": "repair",
+      "description": "Bring an item for repair and work with volunteers to see whether it can be fixed.",
+      "tags": [
+        "repair café",
+        "appliances",
+        "clothing",
+        "bicycles"
+      ],
+      "city": "Nootdorp",
+      "timezone": "Europe/Amsterdam",
+      "scheduleType": "single",
+      "publicationStatus": "published",
+      "verificationStatus": "verified",
+      "lastVerified": "2026-12-04",
+      "sourceTitle": "Repair Café Nootdorp",
+      "sourceUrl": "https://repaircafe-nootdorp.nl/reparatiedag/",
+      "cost": {
+        "type": "contribution",
+        "notes": "Repair advice and help are free. Contributions are optional."
+      },
+      "registration": {
+        "required": false,
+        "url": "https://repaircafe-nootdorp.nl/reparatiedag/?rcn_day=590",
+        "notes": "You can walk in or tell the volunteers about your repair in advance."
+      },
+      "startDateTime": "2027-02-20T10:00:00+01:00",
+      "endDateTime": "2027-02-20T12:00:00+01:00",
+      "organiser": "Stichting Repaircafé Nootdorp",
+      "venue": "Parochiehuis Bartolomeuskerk",
+      "address": "Veenweg 36",
+      "postcode": "2631 CL",
+      "bring": "Bring the item clean and take it home with you afterwards.",
+      "opportunities": [
+        {
+          "type": "repair",
+          "items": [
+            "electronics",
+            "home-decor",
+            "textiles"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nootdorp-repair-2027-03-20",
+      "title": "Repair Café Nootdorp",
+      "category": "repair",
+      "description": "Bring an item for repair and work with volunteers to see whether it can be fixed.",
+      "tags": [
+        "repair café",
+        "appliances",
+        "clothing",
+        "bicycles"
+      ],
+      "city": "Nootdorp",
+      "timezone": "Europe/Amsterdam",
+      "scheduleType": "single",
+      "publicationStatus": "published",
+      "verificationStatus": "verified",
+      "lastVerified": "2026-12-04",
+      "sourceTitle": "Repair Café Nootdorp",
+      "sourceUrl": "https://repaircafe-nootdorp.nl/reparatiedag/",
+      "cost": {
+        "type": "contribution",
+        "notes": "Repair advice and help are free. Contributions are optional."
+      },
+      "registration": {
+        "required": false,
+        "url": "https://repaircafe-nootdorp.nl/reparatiedag/?rcn_day=591",
+        "notes": "You can walk in or tell the volunteers about your repair in advance."
+      },
+      "startDateTime": "2027-03-20T10:00:00+01:00",
+      "endDateTime": "2027-03-20T12:00:00+01:00",
+      "organiser": "Stichting Repaircafé Nootdorp",
+      "venue": "Parochiehuis Bartolomeuskerk",
+      "address": "Veenweg 36",
+      "postcode": "2631 CL",
+      "bring": "Bring the item clean and take it home with you afterwards.",
+      "opportunities": [
+        {
+          "type": "repair",
+          "items": [
+            "electronics",
+            "home-decor",
+            "textiles"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nootdorp-repair-2027-04-17",
+      "title": "Repair Café Nootdorp",
+      "category": "repair",
+      "description": "Bring an item for repair and work with volunteers to see whether it can be fixed.",
+      "tags": [
+        "repair café",
+        "appliances",
+        "clothing",
+        "bicycles"
+      ],
+      "city": "Nootdorp",
+      "timezone": "Europe/Amsterdam",
+      "scheduleType": "single",
+      "publicationStatus": "published",
+      "verificationStatus": "verified",
+      "lastVerified": "2026-12-04",
+      "sourceTitle": "Repair Café Nootdorp",
+      "sourceUrl": "https://repaircafe-nootdorp.nl/reparatiedag/",
+      "cost": {
+        "type": "contribution",
+        "notes": "Repair advice and help are free. Contributions are optional."
+      },
+      "registration": {
+        "required": false,
+        "url": "https://repaircafe-nootdorp.nl/reparatiedag/?rcn_day=592",
+        "notes": "You can walk in or tell the volunteers about your repair in advance."
+      },
+      "startDateTime": "2027-04-17T10:00:00+02:00",
+      "endDateTime": "2027-04-17T12:00:00+02:00",
+      "organiser": "Stichting Repaircafé Nootdorp",
+      "venue": "Parochiehuis Bartolomeuskerk",
+      "address": "Veenweg 36",
+      "postcode": "2631 CL",
+      "bring": "Bring the item clean and take it home with you afterwards.",
+      "opportunities": [
+        {
+          "type": "repair",
+          "items": [
+            "electronics",
+            "home-decor",
+            "textiles"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "energiehuis-repair-2027-01-23",
+      "title": "Repaircafe in het Energiehuis",
+      "category": "repair",
+      "description": "Bring a broken appliance, garment or bicycle and try repairing it with help from volunteers.",
+      "tags": [
+        "clothing",
+        "appliances",
+        "bicycles"
+      ],
+      "city": "Delft",
+      "timezone": "Europe/Amsterdam",
+      "scheduleType": "single",
+      "publicationStatus": "published",
+      "verificationStatus": "verified",
+      "lastVerified": "2026-12-04",
+      "sourceTitle": "015Duurzaam",
+      "sourceUrl": "https://www.015duurzaam.info/event-details-registration/repaircafe-in-het-energiehuis-2027-01-23-11-00",
+      "cost": {
+        "type": "unknown"
+      },
+      "registration": {
+        "required": null
+      },
+      "startDateTime": "2027-01-23T11:00:00+01:00",
+      "endDateTime": "2027-01-23T15:00:00+01:00",
+      "organiser": "015Duurzaam",
+      "venue": "Energiehuis",
+      "address": "Papsouwselaan 222",
+      "postcode": "2624 EG",
+      "opportunities": [
+        {
+          "type": "repair",
+          "items": [
+            "electronics",
+            "home-decor",
+            "textiles"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "repair-cafe-den-haag-early-2027",
+      "title": "Repair Café Den Haag early-2027 sessions",
+      "category": "repair",
+      "description": "The organiser has announced an early-2027 schedule. Check its visits page for dates and venues.",
+      "tags": [],
+      "city": "The Hague",
+      "timezone": "Europe/Amsterdam",
+      "scheduleType": "undated",
+      "publicationStatus": "published",
+      "verificationStatus": "partial",
+      "lastVerified": "2026-12-04",
+      "sourceTitle": "Repair Café Den Haag",
+      "sourceUrl": "https://www.repaircafedenhaag.nl/bezoeken",
+      "cost": {
+        "type": "unknown"
+      },
+      "registration": {
+        "required": null
+      },
+      "organiser": "Repair Café Den Haag",
+      "verificationNotes": "The organiser announced that the schedule would follow. Dates and venues were not stated."
+    }
+  ]
+}

@@ -100,7 +100,7 @@ ${st.transport === 'collection' && !A.some(x => x.l.collection) ? '<p class="mp-
     return `<h2 tabindex="-1">Find a new home for your items.</h2><p class="dn-p">${summaryLine()} <button class="lnk" data-go="1" type="button">Edit</button></p>
 <div class="dn-ctl"><label>Sort <select class="mp-in" data-k="sort"><option value="rec"${st.sort === 'rec' ? ' selected' : ''}>Recommended</option><option value="near"${st.sort === 'near' ? ' selected' : ''}${user ? '' : ' disabled'}>Nearest first${user ? '' : ' (needs your location)'}</option><option value="alpha"${st.sort === 'alpha' ? ' selected' : ''}>Alphabetical</option></select></label>
 <label class="mp-chk"><input type="checkbox" data-k="unv"${st.unv ? ' checked' : ''}> Include locations with unverified acceptance</label><button class="btn sec" data-act="geo" type="button">Use my location</button></div><p id="gmsg" class="dn-hint" role="status"></p>
-<div id="res"></div>${nav()}`;
+<div id="res"></div><aside class="card cb-related" id="related-events" hidden></aside>${nav()}`;
   }
   const summaryLine = () => `${esc(catName(st.cat))}${st.name ? ' — ' + esc(st.name) : ''}, ${(COND.find(c => c[0] === st.cond) || [, 'condition not set'])[1].toLowerCase()}, ${(QTY.find(c => c[0] === st.qty) || [, ''])[1]}, ${(TRANS.find(c => c[0] === st.transport) || [, ''])[1].toLowerCase()}.`;
 
@@ -128,7 +128,11 @@ ${recs.length ? `<ul class="mp-list">${recs.map(r => `<li class="rec"><span>${es
     $('sum').innerHTML = `<h3 style="font-size:17px">Your donation</h3>${st.cat ? `<p style="font-size:15px;margin:8px 0">${summaryLine()}</p>` : '<p style="font-size:15px;color:var(--muted)">Choose a category to begin.</p>'}<p class="dn-hint">Your answers are saved on this device only.</p><button class="btn sec sm2" data-act="restart" type="button">Start again</button>`;
     const bk = $('mo-back'); if (bk) bk.innerHTML = mo ? '<a class="lnk" href="#move-out">← Back to my move-out plan</a>' : '';
     if (st.step === 0) sug();
-    if (st.step === 2) { results(); if (!data && !loading) fetchData(); }
+    if (st.step === 2) {
+      results();
+      if (!data && !loading) fetchData();
+      window.ReCommunity?.related($('related-events'), st.cond === 'broken' ? 'repair' : 'donate', st.cat);
+    }
     save();
     if (focus) { const h = $('wz').querySelector('h2'); h && h.focus(); $('live').textContent = `Step ${st.step + 1} of 4: ${STEPS[st.step]}`; }
   }
