@@ -1,27 +1,30 @@
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.mp{padding-bottom:48px}
+.mp{min-width:0}
 .mp-tabs{display:flex;gap:8px;margin-bottom:12px}
 .mp-tabs .btn{flex:1;min-height:44px}
 .mp-tabs .btn[aria-selected=true]{background:var(--forest);color:var(--onforest)}
-.mp-grid{display:grid;gap:16px}
-.mp-side{background:var(--card);border:1px solid var(--border);border-radius:0;padding:16px;display:flex;flex-direction:column;gap:12px;max-height:680px;overflow:auto}
+.mp-grid{display:grid;gap:var(--space-4)}
+.mp-side{background:var(--card);border:1px solid var(--border);border-radius:0;padding:var(--space-4);display:flex;flex-direction:column;gap:var(--space-3);min-width:0}
 .mp-mapwrap{position:relative}
 .mp-map{height:480px;border:1px solid var(--border);border-radius:0;z-index:0;background:#E8E9E4}
 .mp:not(.show-map) .mp-mapwrap{display:none}
 .mp.show-map .mp-side{display:none}
 @media(min-width:1024px){
  .mp-tabs{display:none}
- .mp-grid{grid-template-columns:minmax(300px,1fr) 2fr;align-items:start}
- .mp:not(.show-map) .mp-mapwrap,.mp.show-map .mp-side{display:block}
- .mp.show-map .mp-side{display:flex}
+ .mp-grid{grid-template-columns:minmax(280px,1fr) minmax(0,2fr);align-items:start}
+ .mp:not(.show-map) .mp-mapwrap{display:block}
+ .mp-side,.mp.show-map .mp-side{display:flex;max-height:680px}
+ .mp-side>*{flex-shrink:0}
+ .mp-side .mp-list{flex:1 1 auto;overflow-y:auto;min-height:0;padding:4px}
  .mp-map{height:680px}
 }
-.mp-in{width:100%;min-height:44px;padding:0 12px;border:1px solid var(--border);border-radius:2px;background:var(--bg);color:var(--text);font:400 16px IBM Plex Sans,sans-serif}
+.mp-in{width:100%;min-height:44px;padding:var(--space-2) var(--space-3);border:1px solid var(--border-strong);border-radius:0;background:var(--card);color:var(--text);font:400 16px IBM Plex Sans,sans-serif}
 .mp-f{border:0;padding:0;margin:0;display:grid;gap:6px;font-size:14px;font-weight:600}
 .mp-f legend{padding:0;margin-bottom:6px}
-.mp-chips{display:flex;flex-wrap:wrap;gap:0}
-.chip{min-height:40px;padding:0 12px;border:1px solid var(--strong);border-radius:0;background:var(--card);color:var(--text);font:500 12px IBM Plex Sans,sans-serif;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;margin:0 -1px -1px 0}
-.chip:hover{background:var(--sage)}
+.mp-f[hidden]{display:none}
+.mp-chips{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+.chip{min-height:44px;padding:var(--space-1) var(--space-3);border:1px solid var(--strong);border-radius:0;background:var(--card);color:var(--text);font:500 12px IBM Plex Sans,sans-serif;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;margin:0}
+.chip:hover{background:var(--hover)}
 .chip[aria-pressed=true]{background:var(--strong);color:var(--bg);border-color:var(--strong);position:relative}
 .mp-chk{display:flex;gap:10px;align-items:center;font-size:14px;min-height:32px}
 .mp-chk input{width:20px;height:20px;accent-color:var(--forest)}
@@ -32,8 +35,10 @@
 .mp-count{font-size:13px;color:var(--muted)}
 .mp-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .mp-item,.mp-legend i{display:inline-flex}
-.mp-item{width:100%;gap:10px;align-items:flex-start;text-align:left;padding:10px;min-height:44px;border:1px solid var(--border);border-radius:2px;background:var(--bg);color:var(--text);cursor:pointer;font:400 14px IBM Plex Sans,sans-serif}
-.mp-item:hover{border-color:var(--forest)}
+.mp-item{width:100%;gap:10px;align-items:flex-start;text-align:left;padding:var(--space-3);min-height:44px;border:1px solid var(--border);border-radius:2px;background:var(--card);color:var(--text);cursor:pointer;font:400 14px IBM Plex Sans,sans-serif}
+.mp-item:hover{border-color:var(--forest);background:var(--hover)}
+.mp-item[aria-current]{background:var(--soft);border-color:var(--forest);box-shadow:inset 3px 0 var(--forest)}
+.mp-pin-current span{outline:2px solid #192C35;outline-offset:2px}
 .mp-item small{display:block;color:var(--muted)}
 .mp-item i,.mp-legend i,.mp-pin span{width:24px;height:24px;flex:none;border-radius:0;color:#fff;font:700 12px IBM Plex Sans,sans-serif;font-style:normal;align-items:center;justify-content:center}
 .mp-pin span{display:flex;width:28px;height:28px;border:2px solid #fff;}
@@ -41,17 +46,28 @@
 .mp-legend span{display:inline-flex;gap:6px;align-items:center}
 .mp-src{font-size:13px;color:var(--muted);margin-top:16px;max-width:820px}
 .mp-src a,.mp-pop a{color:var(--forest);text-decoration:underline}
-/* Leaflet popups stay light on the light basemap, in both color schemes */
-.mp-pop{color:#192C35;font:400 14px/1.45 IBM Plex Sans,sans-serif}
-.mp-pop a{color:#192C35}
-.mp-pop h3{font-size:16px;color:#192C35;margin:0 0 2px}
-.mp-pop p{margin:4px 0}
-.mp-pop .mp-t{color:#58666C;font-size:12px}
+/* Match the map chrome to the light basemap in either app theme. */
+.mp .leaflet-popup-content{margin:0;padding:var(--space-4);max-width:100%;overflow-wrap:anywhere}
+.mp-pop{--card:#FCFBF7;--hover:#EDE9DF;--bg:#FCFBF7;--text:#192C35;--muted:#5D686D;--border-strong:#A9ACA4;--strong:#192C35;--deep:#0F1D24;--forest:#192C35;color:var(--text);font:400 14px/1.45 IBM Plex Sans,sans-serif}
+.mp-pop-head{padding-inline-end:var(--space-4)}
+.leaflet-container .mp-pop p{margin:0}
+.mp-pop h3{font-size:19px;color:var(--text);margin:2px 0 0}
+.mp-pop .mp-t{color:var(--muted);font:500 12px/1.4 var(--mono)}
+.mp-pop dl{margin:var(--space-3) 0;display:grid;gap:var(--space-2)}
+.mp-pop dt{font-weight:600}.mp-pop dd{margin:0}
+.mp-pop ul{list-style:none;padding:0;margin:0}
+.mp-pop-actions{display:flex;flex-wrap:wrap;gap:var(--space-2);margin-top:var(--space-3)}
+.leaflet-container .mp-pop-actions a.btn{color:var(--bg);text-decoration:none}
+.leaflet-container .mp-pop-actions a.btn.sec{color:var(--text)}
+.mp-pop-actions .lnk{padding:4px;min-height:44px}
+.leaflet-container .mp-pop :focus-visible{outline-color:var(--text)}
 .leaflet-container{font-family:IBM Plex Sans,system-ui,sans-serif}
 
 .leaflet-popup-content-wrapper,.leaflet-popup-tip{border-radius:0}
-.leaflet-popup-content-wrapper{border:1px solid #192C35;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.leaflet-popup-content-wrapper{border:1px solid #A9ACA4;background:#FCFBF7;box-shadow:0 3px 8px rgba(0,0,0,.15)}
 .leaflet-bar,.leaflet-bar a{border-radius:0!important}
 .leaflet-bar{border:1px solid #192C35;box-shadow:none}
-.mp-map,.mp-side{border-color:var(--strong)}
+.mp-map,.mp-side{border-color:var(--border-strong)}
+.mp .leaflet-popup-tip{background:#FCFBF7}
+.mp [hidden]{display:none}
 .mp-count{font:500 12px IBM Plex Mono,monospace;letter-spacing:.04em;text-transform:uppercase}

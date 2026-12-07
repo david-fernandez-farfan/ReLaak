@@ -1,4 +1,4 @@
-.dn{padding-bottom:48px}
+.dn{min-width:0}
 .dn-grid{display:grid;gap:16px}
 @media(min-width:1024px){.dn-grid{grid-template-columns:2fr 1fr;align-items:start}.dn-sum{position:sticky;top:96px}}
 .prog{list-style:none;margin:0 0 12px;padding:0;display:flex;gap:6px}
@@ -19,7 +19,7 @@
 .dn-p{color:var(--muted);margin:0 0 16px}
 .dn-fs{border:0;padding:0;margin:20px 0 0;min-width:0}
 .dn-fs legend{font-weight:700;margin-bottom:10px;padding:0}
-.dn-l{display:block;font-weight:600;margin:20px 0 6px;font-size:15px}
+.dn-l{display:block;font-weight:600;margin:var(--space-4) 0 var(--space-2);font-size:15px}
 .dn-hint{font-size:13px;color:var(--muted);margin-top:6px}
 .dn-sug{min-height:24px;font-size:14px;margin-top:8px}
 .dn-cats,.dn-opts{display:grid;gap:10px;grid-template-columns:1fr}
@@ -37,26 +37,27 @@
 .dc.sel .dc-ck{display:grid}
 .dn-nav{display:flex;justify-content:space-between;gap:12px;margin-top:28px}
 .dn-nav .btn:disabled{opacity:.45;cursor:not-allowed}
-.lnk{background:none;border:0;padding:0;color:var(--forest);font:600 inherit IBM Plex Sans,sans-serif;text-decoration:underline;cursor:pointer;font-size:inherit}
+.lnk{background:none;border:0;padding:0;color:var(--forest);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;font-size:inherit}
 a.lnk{display:inline-flex;align-items:center;min-height:44px}
 .dn-h3,.dn-l{font-family:IBM Plex Sans,sans-serif}
 .err{color:var(--error)}
-.mp-msg{border-left:4px solid var(--info)}
+.mp-msg{border:1px solid var(--border);border-left:3px solid var(--border-strong);padding:var(--space-3) var(--space-4)}
+.mp-msg[role=alert]{border-left-color:var(--error);background:var(--danger-bg)}
 .prog .pn{font-family:IBM Plex Mono,monospace}
 textarea.mp-in{padding:10px 12px;resize:vertical}
 .dn-sum h3{margin:0}
-.btn.sm2{min-height:44px;padding:0 14px;font-size:14px;display:inline-flex}
+.btn.sm2{min-height:44px;padding:var(--space-1) var(--space-3);font-size:14px;display:inline-flex}
 .dn-ctl{display:grid;gap:10px;margin-bottom:8px}
 .dn-ctl label:not(.mp-chk){display:grid;gap:4px;font-weight:600;font-size:14px}
 .dn-h3{font-size:16px;margin:18px 0 8px}
-.rc{border:1px solid var(--border);border-radius:0;padding:14px;margin-bottom:10px;background:var(--bg)}
+.rc{border:1px solid var(--border);border-radius:0;padding:var(--card-pad);margin-bottom:var(--space-3);background:var(--card);overflow-wrap:anywhere}
 .rc.ok{border-left:4px solid var(--success)}
 .rc h4{margin:0 0 4px;font:700 17px Space Grotesk,sans-serif}
 .rc p{margin:4px 0;font-size:14px}
 .rc-s{color:var(--muted)}
 .rc-why{margin:6px 0;padding-left:18px;font-size:14px}
 .rc details summary,.faq summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
-.rc-a{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:8px}
+.rc-a{display:flex;flex-wrap:wrap;gap:var(--space-2);align-items:center;margin-top:var(--space-3)}
 .dn-form{display:grid;gap:10px;margin:12px 0}
 .dn-form label{display:grid;gap:4px;font-weight:600;font-size:14px}
 @media(min-width:640px){.dn-form{grid-template-columns:1fr 1.4fr 1fr}}
@@ -64,3 +65,7 @@ textarea.mp-in{padding:10px 12px;resize:vertical}
 .dn-sec{margin-top:48px}
 .faq{border:1px solid var(--border);border-radius:2px;background:var(--card);padding:0 16px;margin-bottom:8px}
 .faq p{margin:0 0 14px;color:var(--muted)}
+
+.dn-form label,.xc-form .xf{min-width:0}
+.dn-form label{display:grid;gap:var(--space-2)}
+.dn-wz,.dn-grid>div{min-width:0}

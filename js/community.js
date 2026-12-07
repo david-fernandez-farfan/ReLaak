@@ -91,7 +91,7 @@
 
   function saved() {
     try {
-      const ids = JSON.parse(localStorage.getItem(storageKey));
+      const ids = ReAuth.storage.get(storageKey, []);
       return new Set(Array.isArray(ids) ? ids.filter(id => typeof id === 'string') : []);
     } catch { return new Set(); }
   }
@@ -336,8 +336,7 @@
     if ('save' in d) {
       const ids = saved(), removing = ids.has(d.save);
       if (removing) ids.delete(d.save); else ids.add(d.save);
-      try { localStorage.setItem(storageKey, JSON.stringify([...ids])); }
-      catch { state.notice.textContent = 'Could not save your changes on this device.'; return; }
+      if (!ReAuth.storage.set(storageKey, [...ids])) { state.notice.textContent = 'Could not save your changes on this device.'; return; }
       state.notice.textContent = removing ? 'Event removed from saved events.' : 'Event saved on this device.';
       if (state.params.get('view') === 'saved') {
         update(state);
@@ -415,7 +414,7 @@
     }, opts);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) checkTime(state); }, opts);
     window.addEventListener('focus', () => checkTime(state), opts);
-    window.addEventListener('storage', ev => { if (ev.key === storageKey || ev.key === null) update(state); }, opts);
+    window.addEventListener('storage', ev => { if (ev.key === ReAuth.storage.key(storageKey) || ev.key === null) update(state); }, opts);
     fetchBoard(state);
   }
   function destroy() {

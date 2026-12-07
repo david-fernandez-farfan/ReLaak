@@ -2,12 +2,8 @@
    Independent module: storage lives in one versioned key; the shared redistribution record store (relaak.donations)
    is reused with a plannerItemId/listingId link so an item is never counted twice. destroy() never touches data. */
 (function () {
-  const KEY = 'relaak_moveout_plan', REC = 'relaak.donations', EXL = 'relaak_exchange_listings', PF = 'relaak.prefill';
-  const store = {
-    get(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch { return d; } },
-    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } },
-    del(k) { try { localStorage.removeItem(k); } catch { } }
-  };
+  const KEY = 'relaak_moveout_plan', REC = 'relaak.donations', PF = 'relaak.prefill';
+  const store = ReAuth.storage;
   const arr = k => { const v = store.get(k, []); return Array.isArray(v) ? v : []; };
   const esc = s => (window.ReData ? ReData.esc(s) : String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])));
   const C = () => (Array.isArray(cats) && cats.length ? cats : (typeof CATS !== 'undefined' && Array.isArray(CATS) ? CATS : []));
@@ -66,12 +62,24 @@
     else { const rec = { id: i >= 0 ? R[i].id : 'r' + Date.now(), count: it.redistributedQuantity, cat: it.category, method: RECM[it.redistributionMethod] || 'Other', date: iso(new Date()), plannerItemId: it.id }; if (it.linkedExchangeListingId) rec.listingId = it.linkedExchangeListingId; if (i >= 0) R[i] = { ...R[i], ...rec }; else R.push(rec); }
     store.set(REC, R);
   }
-  const listing = id => arr(EXL).find(l => l && l.id === id);
+  const listing = id => ReAuth.current() ? ReAuth.listings().find(l => l.id === id && ReAuth.owns(l)) :
+    arr('relaak_exchange_listings').find(l => l?.id === id);
   // Listing -> planner sync only (one direction), so there are no update loops.
   function sync(p) {
     let ch = false;
+    const user = ReAuth.current();
+    const transfers = ReAuth.transfers().filter(t => t.giverId === user?.id);
     p.items.forEach(it => {
-      if (!it.linkedExchangeListingId) return; const l = listing(it.linkedExchangeListingId);
+      const transfer = transfers.find(t => t.plannerItemId === it.id || t.listingId === it.linkedExchangeListingId);
+      if (transfer) {
+        it.linkedExchangeListingId = transfer.listingId;
+        it.redistributedQuantity = Math.min(it.quantity, Math.max(it.redistributedQuantity, transfer.count));
+        return;
+      }
+      const l = it.linkedExchangeListingId ? listing(it.linkedExchangeListingId) :
+        ReAuth.listings().find(candidate => ReAuth.owns(candidate) && candidate.plannerItemId === it.id);
+      if (!it.linkedExchangeListingId && l) { it.linkedExchangeListingId = l.id; ch = true; }
+      if (!it.linkedExchangeListingId) return;
       if (!l) { it.linkedExchangeListingId = ''; if (it.status === 'listed' || it.status === 'collection') it.status = 'planned'; ch = true; return; }
       if (it.redistributedQuantity >= it.quantity) return;
       const want = l.status === 'reserved' ? 'collection' : l.status === 'available' ? 'listed' : null;
@@ -82,12 +90,13 @@
 
   /* ---------- public API used by other modules ---------- */
   const api = {
+    remaining() { const p = plan(); return p ? stats(sync(p)).left : null; },
     getItem(id) { const p = plan(); return p && p.items.find(i => i.id === id) || null; },
     linkListing(itemId, listingId) { const p = plan(); const it = p && p.items.find(i => i.id === itemId); if (!it) return false; it.linkedExchangeListingId = listingId; it.redistributionMethod = 'exchange'; if (['not-started', 'planned'].includes(it.status)) it.status = 'listed'; it.updatedAt = Date.now(); return save(p); },
     linkLocation(itemId, locId, name) { const p = plan(); const it = p && p.items.find(i => i.id === itemId); if (!it) return false; it.linkedLocationId = String(locId); it.linkedLocationName = String(name || ''); it.redistributionMethod = 'donate'; if (it.status === 'not-started') it.status = 'planned'; it.updatedAt = Date.now(); return save(p); },
     onListingRedistributed(listingId, count, record) { const p = plan(); const it = p && p.items.find(i => i.linkedExchangeListingId === listingId); if (!it) return false; it.redistributedQuantity = Math.min(it.quantity, Math.max(it.redistributedQuantity, clamp(count, 1, 999))); it.updatedAt = Date.now(); save(p); if (record) upsertRecord(it); return !!record; },
     homeSummary() {
-      try { const p = plan(); if (!p) return ''; const s = stats(p), n = daysTo(p.moveOutDate);
+      try { const p = plan(); if (!p) return ''; const s = stats(sync(p)), n = daysTo(p.moveOutDate);
         return `<div class="mo-home"><b>Your move-out plan</b><p>${esc(n === null ? 'No move-out date set' : cd(n))}</p><p>${s.red} of ${s.total} items redistributed</p></div>`; } catch (e) { console.error('Move-out summary failed', e); return ''; }
     },
     hasPlan() { try { return !!plan(); } catch { return false; } }
@@ -99,9 +108,10 @@
     return `<div class="wrap mo"><div class="head" style="margin:32px 0 20px;max-width:720px"><p class="mo-eyebrow">YOUR SUSTAINABLE MOVE-OUT</p><h1 style="font-size:clamp(30px,5vw,46px);font-weight:800;margin-top:8px">Move out. Leave less behind.</h1><p style="color:var(--muted);margin-top:10px">Plan your departure, redistribute your belongings and give your household items a second life.</p></div>
 <p id="mo-toast" class="sr" role="status" aria-live="polite"></p><div id="mo-body"></div><dialog id="mdlg" class="xc-dlg" aria-labelledby="mdt"></dialog></div>`;
   }
+  const storageNote = () => ReAuth.current() ? 'Your move-out plan is saved locally to your profile.' : 'Your guest plan is saved in this browser.';
   function empty() {
     return `<div class="card mo-empty"><h2 style="font-size:28px">Let’s plan your move-out.</h2><ul class="xc-gl"><li>Set your moving date.</li><li>Add household items.</li><li>Choose how to redistribute them.</li><li>Track your progress.</li></ul>
-<label class="dn-l" for="mdate0">Move-out date (optional)</label><input id="mdate0" class="mp-in" type="date" style="max-width:260px"><div class="cta"><button class="btn" data-act="start" type="button">Start my plan</button></div><p class="dn-hint">Your move-out plan is saved on this device. No account or personal details needed.</p></div>`;
+<label class="dn-l" for="mdate0">Move-out date (optional)</label><input id="mdate0" class="mp-in" type="date" style="max-width:260px"><div class="cta"><button class="btn" data-act="start" type="button">Start my plan</button></div><p class="dn-hint">${storageNote()}</p></div>`;
   }
   function guide(n) {
     if (n === null) return 'Set your move-out date to see suggestions that fit your timing.';
@@ -144,12 +154,13 @@
     if (m === 'friend') a = `<button class="btn sec sm2" data-arr="${esc(it.id)}" type="button">Record collection arrangement</button>`;
     if (m === 'keep' && e !== 'keeping') a = `<button class="btn sec sm2" data-res="${esc(it.id)}|keeping" type="button">Mark as keeping</button>`;
     if (m === 'recycle') a = `<a class="btn sec sm2" target="_blank" rel="noopener" href="https://www.denhaag.nl">Gemeente Den Haag website</a>${e !== 'recycled' ? `<button class="btn sec sm2" data-res="${esc(it.id)}|recycled" type="button">Mark as recycled or disposed of</button>` : ''}`;
-    const trk = reuse(m) ? `<details class="mo-trk"><summary>Track progress</summary><label class="dn-l" for="st-${esc(it.id)}">Status</label><select id="st-${esc(it.id)}" class="mp-in" data-status="${esc(it.id)}">${ALLOWED[m].map(s => `<option value="${s}"${it.status === s ? ' selected' : ''}>${STAT[s]}</option>`).join('')}</select>
+    const recorded = ReAuth.transfers().some(t => t.giverId === ReAuth.current()?.id && (t.plannerItemId === it.id || t.listingId === it.linkedExchangeListingId));
+    const trk = recorded ? '<p class="dn-hint">Redistribution recorded through Community Exchange.</p>' : reuse(m) ? `<details class="mo-trk"><summary>Track progress</summary><label class="dn-l" for="st-${esc(it.id)}">Status</label><select id="st-${esc(it.id)}" class="mp-in" data-status="${esc(it.id)}">${ALLOWED[m].map(s => `<option value="${s}"${it.status === s ? ' selected' : ''}>${STAT[s]}</option>`).join('')}</select>
 <form data-form="tr" data-id="${esc(it.id)}"><label class="dn-l" for="tr-${esc(it.id)}">Items actually handed over (of ${it.quantity})</label><div class="xc-s"><input id="tr-${esc(it.id)}" class="mp-in" type="number" min="0" max="${it.quantity}" value="${it.redistributedQuantity}"><button class="btn sm2" type="submit">Save</button></div><p class="dn-hint">Only record items that were successfully transferred. You can correct this later.</p></form><button class="lnk" data-arr="${esc(it.id)}" type="button">Collection details</button></details>` : '';
     return `<article class="rc mo-item"><div class="mo-ih"><span class="ic" style="margin:0">${ic(catIcon(it.category))}</span><div><h3 style="font-size:17px">${esc(it.title)}</h3><p class="rc-s">${it.quantity} ${it.quantity === 1 ? 'item' : 'items'} · ${COND[it.condition]} · ${esc(catName(it.category))}</p></div></div>
 <p><b>Method:</b> ${METH[m]}</p><p><span class="tag${e === 'redistributed' ? ' free' : ''}">Status: ${STAT[e]}</span>${it.redistributedQuantity ? ` <span class="tag">${it.redistributedQuantity} of ${it.quantity} redistributed</span>` : ''}${it.targetDate ? ` <span class="tag">By ${fd(pd(it.targetDate))}</span>` : ''}</p>
 ${it.linkedLocationName ? `<p class="rc-s">Destination: ${esc(it.linkedLocationName)}</p>` : ''}${it.arrangement && (it.arrangement.date || it.arrangement.notes) ? `<p class="rc-s">Collection: ${it.arrangement.date ? fd(pd(it.arrangement.date)) : ''} ${esc(it.arrangement.time)} ${esc(it.arrangement.notes)}</p>` : ''}${it.notes ? `<p class="rc-s">${esc(it.notes)}</p>` : ''}${m === 'undecided' ? `<p class="dn-hint">${esc(why(it))}</p>` : ''}
-<div class="rc-a">${a}<button class="btn sec sm2" data-edit="${esc(it.id)}" type="button">Edit</button><button class="btn sec sm2" data-del="${esc(it.id)}" type="button">Delete</button></div>${trk}</article>`;
+<div class="rc-a">${a}<button class="btn sec sm2" data-edit="${esc(it.id)}" type="button">Edit</button><button class="lnk danger xc-delete" data-del="${esc(it.id)}" type="button">Delete</button></div>${trk}</article>`;
   }
   function inv(p) {
     const sorts = { recent: 'Recently added', deadline: 'Earliest deadline', category: 'Category', remaining: 'Remaining items first' };
@@ -174,14 +185,14 @@ ${s.k.map((k, ti) => `<label class="mp-chk"><input type="checkbox" data-task="${
   function summary(p) {
     const s = stats(p), tasks = STAGES.reduce((a, st) => a + st.k.length, 0);
     return `<section class="card mo-noprint-btn" aria-labelledby="sh"><h2 id="sh" style="font-size:22px">Your plan summary</h2><dl class="xc-dl"><dt>Move-out date</dt><dd>${p.moveOutDate ? fd(pd(p.moveOutDate), true) : 'Not set'}</dd><dt>Total household items</dt><dd>${s.total}</dd><dt>Redistributed</dt><dd>${s.red}</dd><dt>Still requiring action</dt><dd>${s.left}</dd><dt>Being kept</dt><dd>${s.kept}</dd><dt>Recycled or disposed of</dt><dd>${s.rec}</dd><dt>Planning tasks completed</dt><dd>${p.completedTasks.length} of ${tasks}</dd></dl>
-<p class="dn-hint">Keeping, recycling and disposal are not counted as redistribution. Your move-out plan is saved on this device.</p><div class="rc-a mo-np"><button class="btn sec" data-act="print" type="button">Print my plan</button><button class="btn sec" data-act="reset" type="button">Reset move-out plan</button></div></section>`;
+<p class="dn-hint">Keeping, recycling and disposal are not counted as redistribution. ${storageNote()}</p><div class="rc-a mo-np"><button class="btn sec" data-act="print" type="button">Print my plan</button><button class="btn sec" data-act="reset" type="button">Reset move-out plan</button></div></section>`;
   }
   function body() {
     if (gone || !root) return; const b = root.querySelector('#mo-body'); let p = plan();
     if (!p) { b.innerHTML = empty(); return; }
     p = sync(p); b.innerHTML = `<div class="mo-grid"><div class="mo-main">${top(p)}</div></div><div class="mo-two"><div>${inv(p)}</div><div>${timeline(p)}${summary(p)}</div></div>`;
   }
-  const part = () => { const p = plan(); if (!p) return body(); const e = root.querySelector('#mo-inv'); if (e) e.outerHTML = inv(p); };
+  const part = () => { const p = plan(); if (!p) return body(); const e = root.querySelector('#mo-inv'); if (e) e.outerHTML = inv(sync(p)); };
 
   /* ---------- dialogs ---------- */
   function dlg(inner) { const d = root.querySelector('#mdlg'); d.innerHTML = `<div class="xc-dc">${inner}</div>`; if (!d.open) d.showModal(); const f = d.querySelector('input,select,button'); f && f.focus(); }
@@ -209,8 +220,8 @@ ${s.k.map((k, ti) => `<label class="mp-chk"><input type="checkbox" data-task="${
     if (d.tpl != null) { const t = TPL[+d.tpl]; return itemForm(null, { title: t[0], category: t[1] }); }
     if (d.edit) { p = plan(); const it = p && p.items.find(i => i.id === d.edit); return it && itemForm(it); }
     if (d.close != null) return close();
-    if (d.del) { p = plan(); const it = p.items.find(i => i.id === d.del); return dlg(`<h2 id="mdt">Delete this item?</h2><p>“${esc(it.title)}” will be removed from your plan.${it.redistributedQuantity ? ' Transfers you already recorded stay in your redistribution records.' : ''}</p><div class="rc-a"><button class="btn" data-cdel="${esc(it.id)}" type="button">Delete</button><button class="btn sec" data-close type="button">Cancel</button></div>`); }
-    if (d.cdel) { p = plan(); p.items = p.items.filter(i => i.id !== d.cdel); save(p); close(); body(); return toast('Item removed.'); }
+    if (d.del) { p = plan(); const it = p.items.find(i => i.id === d.del); return dlg(`<h2 id="mdt">Delete this item?</h2><p>“${esc(it.title)}” will be removed from your plan.${it.redistributedQuantity ? ' Transfers you already recorded stay in your redistribution records.' : ''}</p><div class="rc-a"><button class="btn sec danger" data-cdel="${esc(it.id)}" type="button">Delete</button><button class="btn sec" data-close type="button">Cancel</button></div>`); }
+    if (d.cdel) { p = plan(); p.items = p.items.filter(i => i.id !== d.cdel); if (!save(p)) return; close(); body(); return toast('Item removed.'); }
     if (d.res) { const [id, st] = d.res.split('|'); p = plan(); const it = p.items.find(i => i.id === id); it.status = st; it.updatedAt = Date.now(); save(p); return body(); }
     if (d.mkex) { p = plan(); const it = p.items.find(i => i.id === d.mkex); if (it.condition === 'not-suitable') return toast('Items not suitable for reuse should not be listed on Community Exchange.'); if (it.linkedExchangeListingId && listing(it.linkedExchangeListingId)) return go('#exchange?item=' + encodeURIComponent(it.linkedExchangeListingId));
       store.set(PF, { title: it.title, category: it.category, condition: it.condition === 'not-suitable' ? '' : it.condition, quantity: it.quantity, description: it.description, availability: it.targetDate ? 'Until ' + fd(pd(it.targetDate), true) : '', neighborhood: '' }); return go('#exchange?action=create&prefill=1&mo=' + encodeURIComponent(it.id)); }
@@ -218,7 +229,7 @@ ${s.k.map((k, ti) => `<label class="mp-chk"><input type="checkbox" data-task="${
     if (d.filter) { F.filter = d.filter === '1' ? 'open' : d.filter; part(); const s = root.querySelector('#mo-inv'); return s && s.scrollIntoView({ behavior: 'smooth' }); }
     if (d.scroll != null) { const s = root.querySelector('#mo-inv'); return s && s.scrollIntoView({ behavior: 'smooth' }); }
     if (d.act === 'print') return window.print();
-    if (d.act === 'reset') return dlg('<h2 id="mdt">Reset move-out plan?</h2><p>This removes your move-out date, items and checklist from this device. Your Community Exchange listings, donation records and saved places are not deleted.</p><div class="rc-a"><button class="btn" data-act="creset" type="button">Reset plan</button><button class="btn sec" data-close type="button">Cancel</button></div>');
+    if (d.act === 'reset') return dlg('<h2 id="mdt">Reset move-out plan?</h2><p>This removes your move-out date, items and checklist from this device. Your Community Exchange listings, donation records and saved places are not deleted.</p><div class="rc-a"><button class="btn sec danger" data-act="creset" type="button">Reset plan</button><button class="btn sec" data-close type="button">Cancel</button></div>');
     if (d.act === 'creset') { store.del(KEY); close(); body(); toast('Move-out plan reset.'); }
   }
   function onSubmit(e) {
@@ -231,7 +242,8 @@ ${s.k.map((k, ti) => `<label class="mp-chk"><input type="checkbox" data-task="${
       else p.items.unshift(fixItem(Object.assign({ id: uid(), status: ['undecided', 'keep', 'recycle'].includes(o.redistributionMethod) ? 'not-started' : 'planned', createdAt: Date.now() }, o)));
       if (!save(p)) return; close(); body(); toast(ex ? 'Item updated.' : 'Item added to your move-out plan.');
     } else if (t === 'tr') {
-      const it = p.items.find(i => i.id === f.dataset.id), n = Math.max(0, Math.min(it.quantity, parseInt(f.querySelector('input').value, 10) || 0)); it.redistributedQuantity = n; it.updatedAt = Date.now(); save(p); upsertRecord(it); body(); toast(n ? 'Transfer recorded.' : 'Transfer record cleared.');
+      if (ReAuth.transfers().some(r => r.giverId === ReAuth.current()?.id && (r.plannerItemId === f.dataset.id || r.listingId === p.items.find(i => i.id === f.dataset.id)?.linkedExchangeListingId))) return;
+      const it = p.items.find(i => i.id === f.dataset.id), n = Math.max(0, Math.min(it.quantity, parseInt(f.querySelector('input').value, 10) || 0)); it.redistributedQuantity = n; it.updatedAt = Date.now(); if (!save(p)) return; upsertRecord(it); body(); toast(n ? 'Transfer recorded.' : 'Transfer record cleared.');
     } else if (t === 'arr') {
       const it = p.items.find(i => i.id === f.dataset.id); it.arrangement = { date: val('a-d'), time: val('a-t'), notes: val('a-n') }; if (ALLOWED[it.redistributionMethod].includes('collection') && eff(it) !== 'redistributed') it.status = 'collection'; save(p); close(); body();
     }

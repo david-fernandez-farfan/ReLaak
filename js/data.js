@@ -23,6 +23,7 @@
     return {
       id: pick('id', 'OBJECTID', '@id') || 'loc' + i, name: pick('name') || 'Unnamed location', type, ll,
       address: pick('address') || [street, no].filter(Boolean).join(' '), postcode: pick('postcode', 'addr_postcode', 'addr:postcode'),
+      city: pick('city', 'addr_city', 'addr:city'), phone: pick('phone', 'contact:phone'),
       website: safeUrl(pick('website', 'contact:website')), hours: pick('openingHours', 'opening_hours'),
       items: ids, instructions: pick('donationInstructions'), verified: String(pick('verificationStatus')).toLowerCase() === 'verified',
       lastVerified: pick('lastVerified'), source: pick('source'),

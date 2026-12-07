@@ -15,20 +15,25 @@
 <link rel="stylesheet" href="css/exchange.css">
 <link rel="stylesheet" href="css/moveout.css">
 <link rel="stylesheet" href="css/community.css">
+<link rel="stylesheet" href="css/account.css">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
---forest:#192C35;--deep:#0F1D24;--sage:#D8DFCF;--soft:#D8DFCF;--bg:#F4F1E8;--card:#FFFFFF;--text:#192C35;--muted:#58666C;--border:#B9C1BC;--amber:#E46B35;--onforest:#FFFFFF;--btn2:#FFFFFF;
---accent:#E46B35;--accent-dark:#C65325;--accent-soft:#F8E1D4;--strong:#192C35;--grey:#E8E9E4;--success:#28734D;--warning:#8A5B00;--error:#B33A32;--info:#285D82;--mono:IBM Plex Mono,ui-monospace,monospace;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--forest:#F4F1E8;--deep:#FFFFFF;--sage:#223740;--soft:#223740;--bg:#101C22;--card:#192C35;--text:#F4F1E8;--muted:#B7C2C5;--border:#40545D;--onforest:#192C35;--btn2:#192C35;--strong:#F4F1E8;--grey:#16252C;--success:#6FCB9C;--warning:#E0B14A;--error:#F09B97;--info:#7FB4DA;color-scheme:dark}}
-:root[data-theme="dark"]{--forest:#F4F1E8;--deep:#FFFFFF;--sage:#223740;--soft:#223740;--bg:#101C22;--card:#192C35;--text:#F4F1E8;--muted:#B7C2C5;--border:#40545D;--onforest:#192C35;--btn2:#192C35;--strong:#F4F1E8;--grey:#16252C;--success:#6FCB9C;--warning:#E0B14A;--error:#F09B97;--info:#7FB4DA;color-scheme:dark}
+--forest:#192C35;--deep:#0F1D24;--sage:#D8DFD2;--soft:#E8E4DA;--hover:#EDE9DF;--bg:#F3F0E7;--card:#FCFBF7;--text:#192C35;--muted:#5D686D;--border:#D0CDC3;--border-strong:#A9ACA4;--danger-bg:#F3E2DE;--amber:#E46B35;--onforest:#FFFFFF;--btn2:#FFFFFF;
+--accent:#E46B35;--accent-dark:#B84C20;--accent-soft:#F8E1D4;--strong:#192C35;--grey:var(--soft);--success:#405C43;--warning:#8A5B00;--error:#A33D36;--info:#285D82;--mono:IBM Plex Mono,ui-monospace,monospace;
+--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:48px;--space-8:64px;
+--header-height:73px;--gutter:clamp(16px,3vw,40px);--card-pad:clamp(var(--space-4),2vw,var(--space-5));color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--forest:#F4F1E8;--deep:#FFFFFF;--sage:#254139;--soft:#223740;--hover:#29404B;--bg:#101C22;--card:#192C35;--text:#F4F1E8;--muted:#B7C2C5;--border:#40545D;--border-strong:#68808A;--danger-bg:#40282A;--onforest:#192C35;--btn2:#192C35;--strong:#F4F1E8;--grey:#16252C;--success:#6FCB9C;--warning:#E0B14A;--error:#F09B97;--info:#7FB4DA;color-scheme:dark}}
+:root[data-theme="dark"]{--forest:#F4F1E8;--deep:#FFFFFF;--sage:#254139;--soft:#223740;--hover:#29404B;--bg:#101C22;--card:#192C35;--text:#F4F1E8;--muted:#B7C2C5;--border:#40545D;--border-strong:#68808A;--danger-bg:#40282A;--onforest:#192C35;--btn2:#192C35;--strong:#F4F1E8;--grey:#16252C;--success:#6FCB9C;--warning:#E0B14A;--error:#F09B97;--info:#7FB4DA;color-scheme:dark}
 *,*::before,*::after{box-sizing:inherit}
-html{scroll-padding-top:calc(88px + env(safe-area-inset-top,0px));height:100%}
-body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.6 IBM Plex Sans,system-ui,sans-serif;overflow-x:hidden}
+html{scroll-padding-top:calc(var(--header-height) + env(safe-area-inset-top,0px) + var(--space-3));height:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.6 IBM Plex Sans,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,.logo{font-family:Space Grotesk,system-ui,sans-serif;color:var(--text);line-height:1.08;margin:0;letter-spacing:-.025em}
 a{color:inherit;text-decoration:none}
 p{margin:0}
-.wrap{max-width:1280px;margin:0 auto;padding:0 20px}
-@media(min-width:768px){.wrap{padding:0 40px}}
+.wrap{max-width:1280px;margin-inline:auto;padding-inline:var(--gutter)}
+#main{padding-bottom:clamp(var(--space-6),5vw,var(--space-8))}
+textarea{resize:vertical}
+#main :is(h1,h2,h3,[id]){scroll-margin-block-start:var(--space-1)}
 :focus-visible{outline:3px solid var(--text);outline-offset:3px;border-radius:0}
 footer :focus-visible,.final :focus-visible,.mo-count :focus-visible,.strip :focus-visible{outline-color:#F4F1E8}
 .skip{position:absolute;left:12px;top:-60px;background:var(--forest);color:var(--onforest);padding:10px 16px;border-radius:2px;z-index:100}
@@ -36,14 +41,15 @@ footer :focus-visible,.final :focus-visible,.mo-count :focus-visible,.strip :foc
 svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 /* nav */
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--bg);border-bottom:1px solid var(--strong)}
-header.scrolled{border-bottom-width:2px}
-.bar{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+header.scrolled{box-shadow:0 1px 0 var(--border-strong)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:calc(var(--header-height) - 1px);gap:var(--space-4);margin-inline:auto;padding-inline:var(--gutter)}
+.bar>.logo{flex:none}.bar>.logo .i{width:30px;height:30px}
 .logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:26px;color:var(--text);letter-spacing:-.04em}
 .logo svg{color:var(--accent)}
 .logo .dot{color:var(--accent);font-style:normal}
 .logo span{color:var(--text)}
 .links{display:none;gap:4px}
-.links a{padding:8px 12px;border-radius:0;font-weight:500;font-size:15px;color:var(--text);transition:background .15s}
+.links a{padding:8px 3px;border-radius:0;font-weight:500;font-size:16px;white-space:nowrap;color:var(--text);transition:background .15s}
 .links a:hover{background:var(--sage)}
 .links a[aria-current=page],#panel a.l[aria-current=page]{background:transparent;font-weight:600;box-shadow:inset 0 -3px 0 var(--accent)}
 .right{display:flex;align-items:center;gap:10px}
@@ -54,35 +60,49 @@ header.scrolled{border-bottom-width:2px}
 .lang li{padding:9px 10px;font-size:14px;border-radius:2px}
 .lang li small{display:block;color:var(--muted)}
 .lang[hidden],.lang ul[hidden]{display:none}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:0 22px;border-radius:2px;font:500 15px IBM Plex Sans,sans-serif;border:1px solid var(--strong);background:var(--strong);color:var(--bg);cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);min-height:48px;padding:var(--space-2) var(--space-4);border-radius:0;font:500 15px IBM Plex Sans,sans-serif;border:1px solid var(--strong);background:var(--strong);color:var(--bg);cursor:pointer;transition:background .15s,color .15s,border-color .15s}
 .btn svg{transition:transform .15s}.btn:hover svg{transform:translateX(3px)}
-.btn:hover{background:var(--accent-dark);border-color:var(--accent-dark);color:#fff}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn.sec:hover{color:var(--text)}}
+.btn:hover{background:var(--deep);border-color:var(--deep);color:var(--bg)}
 .btn:active{transform:translateY(1px)}
-.btn.sec{background:transparent;color:var(--text);border-color:var(--strong)}
-.btn.acc{background:var(--accent);border-color:var(--accent);color:#192C35;font-weight:700}.btn.acc:hover{background:var(--accent-dark);border-color:var(--accent-dark);color:#fff}
-.btn.sec:hover{background:var(--strong);color:var(--bg);border-color:var(--strong)}
+.btn.sec{background:var(--card);color:var(--text);border-color:var(--border-strong)}
+.btn.acc{background:var(--accent);border-color:var(--accent);color:#0F1D24;font-weight:700}.btn.acc:hover{background:var(--accent-dark);border-color:var(--accent-dark);color:#FFFFFF}
+.btn.sec:hover{background:var(--hover);color:var(--text);border-color:var(--text)}
+.btn.danger,.lnk.danger{color:var(--error)}
+.btn.danger:hover,.lnk.danger:hover{background:var(--danger-bg);color:var(--error)}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
 .btn.sm{min-height:44px;padding:0 16px;font-size:15px;display:none}
 .btn.light{background:#F4F1E8;color:#192C35;border-color:#F4F1E8}
-.btn.light:hover{background:#E46B35;border-color:#E46B35;color:#192C35}
+.btn.light:hover{background:#E46B35;border-color:#E46B35;color:#0F1D24}
 .btn.ghost{background:transparent;color:#F4F1E8;border-color:#F4F1E8}
 .btn.ghost:hover{background:#F4F1E8;color:#192C35}
-@media(min-width:1024px){.links{display:flex}.btn.sm{display:inline-flex}.menu-btn{display:none}}
-#panel{position:fixed;inset:calc(73px + env(safe-area-inset-top,0px)) 0 0 0;background:var(--bg);padding:20px;display:flex;flex-direction:column;gap:4px;z-index:49;overflow:auto}
+@media(min-width:1280px){
+ :root{--header-height:80px}
+ .bar{max-width:1800px;padding-inline:clamp(32px,2.4vw,48px);display:grid;grid-template-columns:1fr auto 1fr;gap:12px}
+ .bar>.logo{justify-self:start;font-size:clamp(28px,2vw,30px)}
+ .bar>.logo .i{width:34px;height:34px}
+ .links{display:flex;gap:clamp(14px,calc(5vw - 50px),32px)}
+ .links a{font-size:clamp(16px,1.05vw,17px)}
+ .right{justify-self:end;gap:8px}
+ .bar .btn.sm{display:inline-flex;padding-inline:12px;white-space:nowrap}
+ .bar :is(.btn.sm,.lang button){min-height:50px}
+ .lang ul{top:calc(100% + var(--space-2))}
+ .menu-btn{display:none}
+}
+@media(min-width:1280px) and (max-width:1599px){.bar{grid-template-columns:auto minmax(0,1fr) auto}.links{justify-self:center}}
+#panel{position:fixed;inset:calc(var(--header-height) + env(safe-area-inset-top,0px)) 0 0 0;background:var(--bg);padding:var(--space-5);display:flex;flex-direction:column;gap:var(--space-1);z-index:49;overflow:auto}
 #panel[hidden]{display:none}
 #panel a.l{padding:14px 12px;border-radius:2px;font-weight:600;font-size:18px}
 #panel a.l[aria-current=page]{background:var(--soft);color:var(--forest)}
 #panel .btn{margin-top:auto}
 /* sections */
-section{padding:56px 0;border-top:1px solid var(--strong)}
-@media(min-width:1024px){section{padding:96px 0}}
+#main>section{padding-block:clamp(var(--space-7),6vw,var(--space-8));border-top:1px solid var(--border-strong)}
 .alt{background:var(--grey)}
 .head{max-width:680px;margin-bottom:36px}
 .head h2,h2.t{font-size:clamp(30px,4.4vw,48px);font-weight:700;letter-spacing:-.035em}
 .head p{color:var(--muted);margin-top:12px}
 .grid{display:grid;gap:16px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:0;padding:24px;transition:border-color .15s,background .15s}
-a.card:hover{border-color:var(--strong);background:var(--sage)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:0;padding:var(--card-pad);overflow-wrap:anywhere;transition:border-color .15s,background .15s}
+a.card:hover{border-color:var(--strong);background:var(--hover)}
 .ic{width:48px;height:48px;border-radius:0;background:var(--sage);color:var(--text);display:grid;place-items:center;margin-bottom:16px}
 .alt .ic{background:var(--card);border:1px solid var(--border)}
 .pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border:1px solid var(--strong);background:transparent;color:var(--text);font:500 12px IBM Plex Mono,monospace;letter-spacing:.06em;text-transform:uppercase}
@@ -90,7 +110,7 @@ a.card:hover{border-color:var(--strong);background:var(--sage)}
 a.card:hover .more svg{transform:translateX(4px)}
 .more svg{transition:transform .2s}
 /* hero */
-.hero{display:grid;gap:40px;align-items:center;padding:40px 0 56px}
+.hero{display:grid;gap:40px;align-items:center;padding-block:40px 56px}
 .hero h1{font-size:clamp(40px,7.4vw,92px);font-weight:700;letter-spacing:-.045em;line-height:1;margin:20px 0 24px}
 .hero h1 em{font-style:normal;background:linear-gradient(transparent 64%,var(--accent) 64%)}
 .hero p.lead{font-size:18px;color:var(--muted);max-width:540px}
@@ -104,7 +124,7 @@ a.card:hover .more svg{transform:translateX(4px)}
 .float b{display:block;font-size:14px}
 .float.a{top:6%;right:4%}.float.b{bottom:6%;left:4%}
 .float svg{color:var(--accent-dark)}
-@media(min-width:1024px){.hero{grid-template-columns:1.1fr .9fr;padding:72px 0 96px}}
+@media(min-width:1024px){.hero{grid-template-columns:1.1fr .9fr;padding-block:64px 72px}}
 /* grids */
 .g3{grid-template-columns:1fr}
 @media(min-width:768px){.g3{grid-template-columns:repeat(3,1fr)}}
@@ -150,7 +170,7 @@ footer .cols{display:grid;gap:32px;grid-template-columns:1fr}
 @media(min-width:640px){footer .cols{grid-template-columns:1fr 1fr}}
 @media(min-width:1024px){footer .cols{grid-template-columns:1.4fr 1fr 1fr 1fr}}
 footer .small{font-size:13px;color:#B7C2C5;margin-top:32px;padding-top:20px;border-top:1px solid #40545D;display:grid;gap:8px}
-.ph{padding:72px 0;min-height:60vh}
+.ph{padding-block:var(--space-7)}
 .ph .card{max-width:640px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
@@ -169,10 +189,10 @@ footer .small{font-size:13px;color:#B7C2C5;margin-top:32px;padding-top:20px;bord
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header id="hdr"><div class="wrap bar">
- <a class="logo" href="#home" aria-label="reLaak — home"><svg class="i" style="width:30px;height:30px" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 00-14-5.3L4 9"/><path d="M4 4v5h5"/><path d="M4 12a8 8 0 0014 5.3L20 15"/><path d="M20 20v-5h-5"/></svg><span>reLaak<i class="dot">.</i></span></a>
+<header id="hdr"><div class="bar">
+ <a class="logo" href="#home" aria-label="reLaak — home"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 00-14-5.3L4 9"/><path d="M4 4v5h5"/><path d="M4 12a8 8 0 0014 5.3L20 15"/><path d="M20 20v-5h-5"/></svg><span>reLaak<i class="dot">.</i></span></a>
  <nav class="links" aria-label="Main" id="nav-d"></nav>
- <div class="right">
+ <div class="right"><div id="account-access"></div>
   <div class="lang"><button id="langb" aria-haspopup="true" aria-expanded="false" aria-label="Language: English"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 010 20 15 15 0 010-20"/></svg>EN<svg class="i" style="width:16px;height:16px" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
    <ul id="langl" hidden><li>English — EN</li><li style="color:var(--muted)">Nederlands — NL<small>Not available yet</small></li></ul></div>
   <a class="btn sm" href="#donate">Find where to donate <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
@@ -186,20 +206,22 @@ footer .small{font-size:13px;color:#B7C2C5;margin-top:32px;padding-top:20px;bord
   <div><a class="logo" href="#home" aria-label="reLaak — home"><span>reLaak<i class="dot">.</i></span></a><p style="margin:12px 0;max-width:300px">Making local reuse easier and helping usable household items stay in circulation.</p><p style="font-size:14px">Rooted in Laak. Connecting The Hague.</p></div>
  <div><h3>Explore</h3><ul><li><a href="#home">Home</a></li><li><a href="#donate">Donate</a></li><li><a href="#map">Reuse Map</a></li><li><a href="#exchange">Community Exchange</a></li><li><a href="#move-out">Move-Out Planner</a></li><li><a href="#community">Community Board</a></li></ul></div>
   <div><h3>About ReLaak</h3><ul><li><a href="#about">Our Mission</a></li><li><a href="#impact">Sustainability &amp; Impact</a></li><li><a href="#about">About ReLaak</a></li><li><a href="#about">Data Sources</a></li></ul></div>
-  <div><h3>Get involved</h3><ul><li><a href="#F8E1D4ck">Provide Feedback</a></li><li><a href="#F8E1D4ck">Suggest a Reuse Location</a></li><li><a href="#F8E1D4ck">Contact</a></li></ul></div>
+  <div><h3>Get involved</h3><ul><li><a href="#feedback">Provide Feedback</a></li><li><a href="#feedback">Suggest a Reuse Location</a></li><li><a href="#feedback">Contact</a></li></ul></div>
  </div>
  <div class="small"><p>© <span id="yr"></span> ReLaak. All rights reserved.</p><p>Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>. Location information may be incomplete or out of date; contact organisations before visiting.</p></div>
 </div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
 <script src="js/data.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/account.js"></script>
 <script src="js/map.js"></script>
 <script src="js/donate.js"></script>
 <script src="js/exchange.js"></script>
 <script src="js/moveout.js"></script>
 <script src="js/community.js"></script>
 <script>
-const IC={arrow:'<path d="M5 12h14M12 5l7 7-7 7"/>',pin:'<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0116 0z"/><circle cx="12" cy="10" r="3"/>',map:'<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/>',pkg:'<path d="M21 8a2 2 0 00-1-1.7l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.7l7 4a2 2 0 002 0l7-4a2 2 0 001-1.7z"/><path d="M3.3 7L12 12l8.7-5M12 22V12"/>',rep:'<path d="M17 2l4 4-4 4M3 11v-1a4 4 0 014-4h14M7 22l-4-4 4-4M21 13v1a4 4 0 01-4 4H3"/>',ut:'<path d="M3 2v7a2 2 0 002 2h4a2 2 0 002-2V2M7 2v20M21 15V2a5 5 0 00-5 5v6a2 2 0 002 2h3zm0 0v7"/>',book:'<path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2zM22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/>',lamp:'<path d="M8 2h8l4 10H4zM12 12v6M8 22h8M12 18v4"/>',plug:'<path d="M12 22v-5M9 8V2M15 8V2M18 8v5a4 4 0 01-4 4h-4a4 4 0 01-4-4V8z"/>',shirt:'<path d="M20.4 3.5L16 2a4 4 0 01-8 0L3.6 3.5a2 2 0 00-1.3 2.2l.6 3.5a1 1 0 001 .8H6v10a2 2 0 002 2h8a2 2 0 002-2V10h2.1a1 1 0 001-.8l.6-3.5a2 2 0 00-1.3-2.2z"/>',arm:'<path d="M19 9V6a2 2 0 00-2-2H7a2 2 0 00-2 2v3M3 16a2 2 0 002 2h14a2 2 0 002-2v-5a2 2 0 00-4 0v1.5a.5.5 0 01-.5.5h-9a.5.5 0 01-.5-.5V11a2 2 0 00-4 0zM5 18v2M19 18v2"/>',users:'<path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.9M16 3.1a4 4 0 010 7.8"/>',check:'<path d="M20 6L9 17l-5-5"/>',menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',x:'<path d="M18 6L6 18M6 6l12 12"/>',list:'<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',rec:'<path d="M3 12a9 9 0 019-9 9.8 9.8 0 016.7 2.8L21 8M21 3v5h-5M21 12a9 9 0 01-9 9 9.8 9.8 0 01-6.7-2.8L3 16M8 16H3v5"/>'};
+const IC={user:'<circle cx="12" cy="7" r="4"/><path d="M4 21v-2a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v2"/>',arrow:'<path d="M5 12h14M12 5l7 7-7 7"/>',pin:'<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0116 0z"/><circle cx="12" cy="10" r="3"/>',map:'<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/>',pkg:'<path d="M21 8a2 2 0 00-1-1.7l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.7l7 4a2 2 0 002 0l7-4a2 2 0 001-1.7z"/><path d="M3.3 7L12 12l8.7-5M12 22V12"/>',rep:'<path d="M17 2l4 4-4 4M3 11v-1a4 4 0 014-4h14M7 22l-4-4 4-4M21 13v1a4 4 0 01-4 4H3"/>',ut:'<path d="M3 2v7a2 2 0 002 2h4a2 2 0 002-2V2M7 2v20M21 15V2a5 5 0 00-5 5v6a2 2 0 002 2h3zm0 0v7"/>',book:'<path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2zM22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/>',lamp:'<path d="M8 2h8l4 10H4zM12 12v6M8 22h8M12 18v4"/>',plug:'<path d="M12 22v-5M9 8V2M15 8V2M18 8v5a4 4 0 01-4 4h-4a4 4 0 01-4-4V8z"/>',shirt:'<path d="M20.4 3.5L16 2a4 4 0 01-8 0L3.6 3.5a2 2 0 00-1.3 2.2l.6 3.5a1 1 0 001 .8H6v10a2 2 0 002 2h8a2 2 0 002-2V10h2.1a1 1 0 001-.8l.6-3.5a2 2 0 00-1.3-2.2z"/>',arm:'<path d="M19 9V6a2 2 0 00-2-2H7a2 2 0 00-2 2v3M3 16a2 2 0 002 2h14a2 2 0 002-2v-5a2 2 0 00-4 0v1.5a.5.5 0 01-.5.5h-9a.5.5 0 01-.5-.5V11a2 2 0 00-4 0zM5 18v2M19 18v2"/>',users:'<path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.9M16 3.1a4 4 0 010 7.8"/>',check:'<path d="M20 6L9 17l-5-5"/>',menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',x:'<path d="M18 6L6 18M6 6l12 12"/>',list:'<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',rec:'<path d="M3 12a9 9 0 019-9 9.8 9.8 0 016.7 2.8L21 8M21 3v5h-5M21 12a9 9 0 01-9 9 9.8 9.8 0 01-6.7-2.8L3 16M8 16H3v5"/>'};
 const ic=(n,c)=>`<svg class="i" ${c?`style="${c}"`:''} viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
 const NAV=[['home','Home'],['donate','Donate'],['map','Reuse Map'],['exchange','Exchange'],['move-out','Move-Out Planner'],['community','Community']];
 const NAVM=NAV.concat([['impact','Impact'],['about','About']]);
@@ -226,41 +248,84 @@ S.map=`<section><div class="wrap two"><div><span class="sn">04 / Reuse map</span
 <figure class="mapbox" style="margin:0"><svg class="m" viewBox="0 0 480 340" role="img" aria-label="Schematic illustration of a neighborhood map with streets, a canal, a park and location markers"><rect width="480" height="340" fill="#E8E9E4"/><rect x="300" y="30" width="150" height="100" rx="14" fill="#D8DFCF"/><path d="M-10 250C120 220 240 280 490 230" stroke="#BFD8E2" stroke-width="26" fill="none"/><g stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round"><path d="M0 120h480M0 190h480M90 0v340M200 0v340M310 0v340M410 0v340"/></g><g stroke="#B9C1BC" stroke-width="2" fill="none"><path d="M0 120h480M0 190h480M90 0v340M200 0v340M310 0v340M410 0v340"/></g><text x="318" y="86" font-size="12" fill="#58666C" font-family="IBM Plex Sans,sans-serif">Park</text><text x="30" y="212" font-size="12" fill="#58666C" font-family="IBM Plex Sans,sans-serif">Canal</text><text x="214" y="108" font-size="13" font-weight="600" fill="#192C35" font-family="IBM Plex Sans,sans-serif">Laak</text>
 <g fill="#E46B35"><circle cx="150" cy="150" r="9"/><circle cx="255" cy="75" r="9"/><circle cx="360" cy="160" r="9"/><circle cx="130" cy="290" r="9"/></g><g fill="#192C35"><circle cx="150" cy="150" r="3.5"/><circle cx="255" cy="75" r="3.5"/><circle cx="360" cy="160" r="3.5"/><circle cx="130" cy="290" r="3.5"/></g></svg>
 <figcaption class="cap"><span><b>Illustrative map preview.</b></span><span>Markers are not real locations.</span></figcaption></figure></div></section>`;
-S.exch=()=>`<section class="alt"><div class="wrap"><div class="head"><span class="sn">05 / Community exchange</span><h2>Someone nearby might need what you no longer do.</h2><p>Give useful household items a new home by connecting with other people in your local community.</p></div><span class="demo">Example listings.</span><div class="grid g3">${(()=>{try{return window.ReExchange?ReExchange.homeCards(CATS):''}catch(e){console.error('Exchange preview failed',e);return '<p class="mp-msg">Example listings are unavailable right now.</p>'}})()}</div><div class="cta"><a class="btn" href="#exchange">Explore community exchange ${ic('arrow')}</a><a class="btn acc" href="#exchange?action=create">Give away an item</a></div></div></section>`;
+S.exch=()=>`<section class="alt"><div class="wrap"><div class="head"><span class="sn">05 / Community exchange</span><h2>Someone nearby might need what you no longer do.</h2><p>Give useful household items a new home by connecting with other people in your local community.</p></div><div class="grid g3">${(()=>{try{return window.ReExchange?ReExchange.homeCards(CATS):''}catch(e){console.error('Exchange preview failed',e);return '<p class="mp-msg">Example listings are unavailable right now.</p>'}})()}</div><div class="cta"><a class="btn" href="#exchange">Explore community exchange ${ic('arrow')}</a><a class="btn acc" href="#exchange?action=create">Give away an item</a></div></div></section>`;
 S.move=()=>`<section><div class="wrap"><div class="feature two"><div><span class="sn">06 / Move-out planner</span><h2 class="t">Moving out soon?</h2><p style="color:var(--muted);margin-top:14px">Don’t leave useful household items behind. Create a personalised move-out plan, organise your belongings and find the best ways to redistribute them before you leave.</p>${(()=>{try{return window.ReMoveOut?ReMoveOut.homeSummary():''}catch(e){console.error(e);return ''}})()}<ul class="ben">${['Organize the items you no longer need.','Discover suitable local reuse opportunities.','Plan your donations before moving day.'].map(b=>`<li><span class="ic">${ic('check')}</span>${b}</li>`).join('')}</ul><a class="btn acc" href="#move-out">${(()=>{try{return window.ReMoveOut&&ReMoveOut.hasPlan()?'Continue my move-out plan':'Start my move-out plan'}catch(e){return 'Start my move-out plan'}})()}</a></div>
 <div class="thumb" style="aspect-ratio:5/4;margin:0;border-radius:0;background:var(--bg)" role="img" aria-label="Illustration of a moving box ready for donation"><svg viewBox="0 0 300 240" width="80%" aria-hidden="true"><rect x="40" y="110" width="150" height="100" fill="#D9B98A"/><path d="M40 110l16-24h118l16 24z" fill="#E6CB9F"/><rect x="82" y="128" width="48" height="8" rx="4" fill="#B08F5E"/><rect x="62" y="64" width="14" height="46" fill="#192C35"/><rect x="78" y="72" width="14" height="38" fill="#E46B35"/><rect x="94" y="58" width="14" height="52" fill="#58666C"/><rect x="200" y="150" width="70" height="60" fill="#C9A97A"/><rect x="200" y="150" width="70" height="12" fill="#E6CB9F"/></svg></div></div></div></section>`;
 S.impact=`<section class="alt"><div class="wrap"><div class="head"><span class="sn">07 / Circular city</span><h2>Small actions. A more circular neighborhood.</h2><p>Keeping usable household items in circulation can help prevent unnecessary waste, improve access to everyday goods and strengthen local reuse opportunities.</p></div><div class="grid g3 conn">${[['rec','Prevent unnecessary waste','Give usable objects another opportunity before considering disposal.'],['users','Make reuse more accessible','Help people discover affordable or free alternatives to buying new household items.'],['rep','Support local circularity','Connect people and existing reuse initiatives within the neighborhood.']].map(p=>`<div class="card"><div class="ic">${ic(p[0],'width:24px;height:24px')}</div><h3 style="font-size:20px;margin-bottom:8px">${p[1]}</h3><p style="color:var(--muted)">${p[2]}</p></div>`).join('')}</div><p style="margin-top:20px;color:var(--muted);font-size:15px">Pilot measurements will be available after testing.</p><p><a class="more" href="#impact">Learn more about our impact ${ic('arrow')}</a></p></div></section>`;
 S.final=`<section><div class="wrap"><div class="final"><svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="none" stroke="#E46B35" stroke-width="6" stroke-dasharray="190 62"/><circle cx="50" cy="50" r="24" fill="none" stroke="#F4F1E8" stroke-opacity=".4" stroke-width="2"/></svg><span class="sn" style="color:#E46B35">A city in circulation</span><h2>Your unwanted item could be someone else’s next essential.</h2><p>Take the first step towards giving your household items a second life.</p><div class="cta"><a class="btn light" href="#donate">Find where to donate ${ic('arrow')}</a><a class="btn ghost" href="#map">Explore local reuse</a></div></div></div></section>`;
+const exchangePositions = new Map();
+let displayedHash = '', exchangeReturn = '#exchange';
+const catalogueRoute = hash => /^#exchange(?:\?tab=(?:available|wanted|saved|mine)(?:&status=(?:available|reserved|redistributed))?)?$/.test(hash);
 function render(){
- const [raw,qs]=(location.hash.slice(1)||'home').split('?'),P=new URLSearchParams(qs||''),r=(Object.hasOwn(PH,raw)||['home','map','donate','exchange','move-out','community'].includes(raw))?raw:'home';
+ const hash=location.hash;
+ const previous=displayedHash;
+ if(catalogueRoute(previous) && (hash===previous || /^#exchange\?item=/.test(hash)))exchangePositions.set(previous,window.scrollY);
+ if(/^#exchange\?item=/.test(hash) && hash!==previous){
+  exchangeReturn=catalogueRoute(previous)?previous:/^#exchange\?item=/.test(previous)?exchangeReturn:'#exchange';
+ }
+ const restore=hash===previous ? window.scrollY : catalogueRoute(hash) && /^#exchange\?item=/.test(previous) ? exchangePositions.get(hash) : 0;
+ displayedHash=hash;
+ const [raw,qs]=(location.hash.slice(1)||'home').split('?'),P=new URLSearchParams(qs||''),r=(Object.hasOwn(PH,raw)||['home','map','donate','exchange','move-out','community','account','sign-in','register'].includes(raw))?raw:'home';
  const m=document.getElementById('main');
  if(window.ReMap)ReMap.destroy();
  if(window.ReDonate)ReDonate.destroy();
  if(window.ReExchange)ReExchange.destroy();
  if(window.ReMoveOut)ReMoveOut.destroy(); // always tear down any Leaflet instance before replacing the DOM
  if(window.ReCommunity)ReCommunity.destroy();
+ if(window.ReAccount)ReAccount.destroy();
  if(r==='home'){m.innerHTML=S.hero+S.strip+S.quick+S.cats+S.how+S.map+S.exch()+S.move()+'<section class="alt"><div class="wrap"><div class="head"><h2>Good things are happening near you.</h2><p>Discover local workshops, free markets and community initiatives that keep useful things in circulation.</p></div><div id="community-preview"></div><a class="btn" href="#community">Explore community events '+ic('arrow')+'</a></div></section>'+S.impact+S.final;document.title='ReLaak — Give Your Household Items a Second Life';window.ReCommunity?.preview(m.querySelector('#community-preview'))}
+ else if(['sign-in','register','account','impact'].includes(r) && window.ReAccount){document.title=({ 'sign-in':'Sign in', register:'Create account', account:'My Account', impact:'My Impact' })[r]+' — ReLaak';ReAccount.init(m,r,P,render)}
  else if(r==='community'){document.title='Community Board — ReLaak';if(window.ReCommunity)ReCommunity.init(m,P);else m.innerHTML='<div class="wrap ph"><h1>Community Board</h1><p>The event board is unavailable. Try refreshing the page.</p></div>'}
  else if(r==='map'){m.innerHTML=ReMap.html();document.title='Reuse map — ReLaak';
-  if(window.L)ReMap.init(m,CATS,{loc:P.get('loc')||''});else m.querySelector('#msg').textContent='The map library could not be loaded. Check your connection.'}
+  if(window.L)ReMap.init(m,CATS,{loc:P.get('loc')||'',saved:P.get('saved')==='1'});else m.querySelector('#msg').textContent='The map library could not be loaded. Check your connection.'}
  else if(r==='donate'){m.innerHTML=ReDonate.html();document.title='Find where to donate — ReLaak';ReDonate.init(m,CATS,{cat:P.get('category')||sel.cat,mo:P.get('from')==='moveout'?P.get('mo'):''})}
- else if(r==='exchange'){m.innerHTML=ReExchange.html();document.title='Community exchange — ReLaak';ReExchange.init(m,CATS,P)}
+ else if(r==='exchange'){
+  const personal=P.has('edit')||P.get('tab')==='mine'||['create','wanted'].includes(P.get('action'));
+  if(personal && window.ReAccount && !ReAuth.current()){
+   document.title='Sign in — ReLaak';
+   ReAccount.init(m,'sign-in',new URLSearchParams({next:location.hash+(P.has('prefill')&&!P.has('guest')?'&guest=1':''),reason:'publish'}),render);
+  }else{m.innerHTML=ReExchange.html();document.title='Community exchange — ReLaak';ReExchange.init(m,CATS,P,{returnTo:exchangeReturn})}
+ }
  else if(r==='move-out'){m.innerHTML=ReMoveOut.html();document.title='Move-Out Planner — ReLaak';ReMoveOut.init(m,CATS,P)}
  else{const p=PH[r];const cat=catName(sel.cat);m.innerHTML=`<div class="wrap ph"><h1 style="font-size:clamp(32px,5vw,48px);margin:16px 0">${p[0]}</h1>${r==='donate'&&cat?`<p class="pill" style="margin-bottom:16px">Selected category: ${cat}</p>`:''}<div class="card" style="margin-top:8px"><p>${p[1]}</p><p style="color:var(--muted);margin-top:12px">${p[2]}</p><a class="btn" style="margin-top:20px" href="#home">Back to home</a></div></div>`;document.title=p[0]+' — ReLaak'}
  nav='d';document.getElementById('nav-d').innerHTML=bar(NAV,r);nav='m';document.getElementById('nav-m').innerHTML=bar(NAVM,r);nav='d';
- closeMenu();window.scrollTo(0,0);
+ showAccount();closeMenu();window.scrollTo({top:restore||0,left:0,behavior:'instant'});
 }
 const sel={cat:'',act:''};
-document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;if('cat' in a.dataset)sel.cat=a.dataset.cat;else if(a.getAttribute('href')==='#donate')sel.cat='';if('action' in a.dataset)sel.act=a.dataset.action;else sel.act='';
+let displayedUser;
+function showAccount(){
+ const access=document.getElementById('account-access');
+ if(access && window.ReAccount)access.innerHTML=ReAccount.nav();
+ displayedUser=window.ReAuth?.current()?.id;
+}
+document.addEventListener('click',event=>{
+ const menu=document.querySelector('.ra-menu[open]');
+ if(event.target.closest('[data-sign-out]')){
+  ReAuth.signIn('');
+  if(location.hash==='#home')render();else location.hash='#home';
+ }else if(menu && (!menu.contains(event.target) || event.target.closest('a')))menu.open=false;
+});
+window.ReAuth?.subscribe(key=>{
+ const sameUser=displayedUser===ReAuth.current()?.id;
+ const page=location.hash.split('?')[0];
+ if((!sameUser && page!=='#map') || (!ReAuth.isSessionChange(key) && ['#exchange','#account','#impact','#sign-in','#register'].includes(page)))render();
+ else {
+  showAccount();
+  if(!sameUser && page==='#map')window.ReMap?.profileChanged();
+ }
+});
+
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;if(a.classList.contains('skip')){e.preventDefault();document.getElementById('main').focus();return;}if('cat' in a.dataset)sel.cat=a.dataset.cat;else if(a.getAttribute('href')==='#donate')sel.cat='';if('action' in a.dataset)sel.act=a.dataset.action;else sel.act='';
  if(a.getAttribute('href')===location.hash)render();});
+if ('scrollRestoration' in history) history.scrollRestoration='manual';
 addEventListener('hashchange',render);
 const mb=document.getElementById('mb'),panel=document.getElementById('panel');mb.innerHTML=ic('menu');
 function closeMenu(){panel.hidden=true;mb.setAttribute('aria-expanded','false');mb.setAttribute('aria-label','Open menu');mb.innerHTML=ic('menu');document.body.style.overflow=''}
 mb.onclick=()=>{const o=panel.hidden;panel.hidden=!o;mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Close menu':'Open menu');mb.innerHTML=ic(o?'x':'menu');document.body.style.overflow=o?'hidden':'';if(o)panel.querySelector('a').focus()};
 const lb=document.getElementById('langb'),ll=document.getElementById('langl');
 lb.onclick=()=>{ll.hidden=!ll.hidden;lb.setAttribute('aria-expanded',!ll.hidden)};
-addEventListener('keydown',e=>{if(e.key==='Escape'){if(!panel.hidden){closeMenu();mb.focus()}ll.hidden=true;lb.setAttribute('aria-expanded','false')}});
-addEventListener('resize',()=>{if(innerWidth>=1024)closeMenu()});
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(!panel.hidden){closeMenu();mb.focus()}ll.hidden=true;lb.setAttribute('aria-expanded','false');const a=document.querySelector('.ra-menu[open]');if(a){a.open=false;a.querySelector('summary').focus()}}});
+addEventListener('resize',()=>{if(innerWidth>=1280)closeMenu()});
 addEventListener('scroll',()=>document.getElementById('hdr').classList.toggle('scrolled',scrollY>8),{passive:true});
 document.getElementById('yr').textContent=new Date().getFullYear();
 render();

@@ -11,11 +11,8 @@
   const fresh = () => ({ step: 0, cat: '', name: '', cond: '', qty: '', transport: '', notes: '', unv: true, sort: 'rec', choice: '', checks: [], recId: '' });
   let st, root, cats, data, user, loading, gone, mo = null;
   const esc = s => ReData.esc(s), $ = id => root.querySelector('#' + id);
-  const store = {
-    get(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch { return d; } },
-    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* storage unavailable: continue without saving */ } },
-    del(k) { try { localStorage.removeItem(k); } catch { } }
-  };
+  const store = ReAuth.storage;
+  const records = () => { const items = store.get(RK, []); return Array.isArray(items) ? items.filter(r => r && typeof r.id === 'string') : []; };
   const save = () => store.set(WK, st);
   const cat = id => cats.find(c => c[0] === id);
   const catName = id => (cat(id) || [, 'Item'])[1];
@@ -109,7 +106,7 @@ ${st.transport === 'collection' && !A.some(x => x.l.collection) ? '<p class="mp-
     const trans = st.transport === 'collection' ? 'You asked for collection. Collection depends on the organization and must be confirmed with them.' : `You prefer: ${(TRANS.find(t => t[0] === st.transport) || [, ''])[1].toLowerCase()}. ReLaak does not provide travel times, so check your route before leaving.`;
     const plan = l ? `<div class="rc ok"><h4>${esc(l.name)}</h4><p class="rc-s">${esc([l.address, l.postcode].filter(Boolean).join(', ')) || 'Address not available.'}</p><p><b>Accepted items:</b> ${l.items.length ? l.items.map(i => esc(catName(i))).join(', ') : 'Not yet verified.'}</p><p><b>Opening hours:</b> ${esc(l.hours) || 'Opening hours not available.'}</p><p>${esc(l.instructions) || 'No donation instructions available. Contact the organization before visiting.'}</p><div class="rc-a"><a class="btn sec sm2" href="#map?loc=${encodeURIComponent(l.id)}&cat=${st.cat}">View on map</a><a class="lnk" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${l.ll.lat},${l.ll.lng}">Get directions</a></div></div>`
       : '<p class="mp-msg">No specific organization selected. Explore the <a href="#map">reuse map</a>, contact a second-hand shop to confirm what it accepts, or check Community Exchange.</p>';
-    const recs = store.get(RK, []);
+    const recs = records();
     return `<h2 tabindex="-1">You’re ready for the next step.</h2><p class="dn-p">${summaryLine()}</p>${plan}<p class="dn-p">${trans}</p>
 <fieldset class="dn-fs"><legend>Preparation checklist</legend>${CHECK.map((c, i) => `<label class="mp-chk"><input type="checkbox" data-chk="${i}"${st.checks.includes(i) ? ' checked' : ''}> ${c}</label>`).join('')}</fieldset>
 <p class="dn-hint">Progress is saved on this device. Ticking the checklist does not record a donation.</p>
@@ -118,7 +115,7 @@ ${st.transport === 'collection' && !A.some(x => x.l.collection) ? '<p class="mp-
 <label>Date<input id="rd" class="mp-in" type="date" value="${new Date().toISOString().slice(0, 10)}"></label></div>
 <label class="mp-chk"><input type="checkbox" id="rc"> I confirm my items were successfully handed over</label><button class="btn" id="rb" data-act="record" type="button" disabled>I have donated my items</button>`}
 <p class="dn-hint">Records are stored only on this device, are self-reported and are not independently verified.</p>
-${recs.length ? `<ul class="mp-list">${recs.map(r => `<li class="rec"><span>${esc(catName(r.cat))} · ${esc(r.method)} · ${esc(r.date)}</span><input class="mp-in" style="width:80px" type="number" min="1" max="999" value="${r.count}" data-rec="${r.id}" aria-label="Items donated"><button class="btn sec sm2" data-del="${r.id}" type="button">Delete</button></li>`).join('')}</ul>` : ''}</div>${nav()}`;
+${recs.length ? `<ul class="mp-list">${recs.map(r => `<li class="rec"><span>${esc(catName(r.cat))} · ${esc(r.method)} · ${esc(r.date)}</span><input class="mp-in" style="width:80px" type="number" min="1" max="999" value="${+r.count || 1}" data-rec="${esc(r.id)}" aria-label="Items donated"><button class="btn sec sm2" data-del="${esc(r.id)}" type="button">Delete</button></li>`).join('')}</ul>` : ''}</div>${nav()}`;
   }
 
   function render(focus) {
@@ -137,8 +134,9 @@ ${recs.length ? `<ul class="mp-list">${recs.map(r => `<li class="rec"><span>${es
     if (focus) { const h = $('wz').querySelector('h2'); h && h.focus(); $('live').textContent = `Step ${st.step + 1} of 4: ${STEPS[st.step]}`; }
   }
   function fetchData(force) {
+    const view = root;
     loading = true; results();
-    ReData.loadLocations(cats, force).then(r => { if (gone) return; data = r; loading = false; render(); });
+    ReData.loadLocations(cats, force).then(r => { if (view !== root || gone) return; data = r; loading = false; render(); });
   }
   function sug() {
     const el = $('sug'); if (!el) return;
@@ -146,7 +144,7 @@ ${recs.length ? `<ul class="mp-list">${recs.map(r => `<li class="rec"><span>${es
     const c = w && KW[w];
     el.innerHTML = c && c !== st.cat ? `Looks like <b>${esc(catName(c))}</b>? <button class="lnk" data-act="usecat" data-v="${c}" type="button">Use this category</button> <span class="dn-hint">(keyword match, you can change it)</span>` : '';
   }
-  const go = n => { st.step = n; render(true); window.scrollTo({ top: root.offsetTop, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+  const go = n => { st.step = n; render(true); root.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
 
   function onClick(e) {
     const t = e.target.closest('button'); if (!t) return;
@@ -155,7 +153,7 @@ ${recs.length ? `<ul class="mp-list">${recs.map(r => `<li class="rec"><span>${es
     if ('back' in t.dataset) return go(st.step - 1);
     if (t.dataset.addmo) { const l = data && data.locs.find(x => String(x.id) === t.dataset.addmo); if (l && ReMoveOut.linkLocation(mo, l.id, l.name)) { $('live').textContent = 'Added to your move-out plan.'; t.textContent = 'Added to plan'; t.disabled = true; } return; }
     if (t.dataset.pick) { st.choice = t.dataset.pick; return go(3); }
-    if (t.dataset.del) { store.set(RK, store.get(RK, []).filter(r => r.id !== t.dataset.del)); if (st.recId === t.dataset.del) st.recId = ''; return render(); }
+    if (t.dataset.del) { store.set(RK, records().filter(r => r.id !== t.dataset.del)); if (st.recId === t.dataset.del) st.recId = ''; return render(); }
     const a = t.dataset.act;
     if (a === 'usecat') { st.cat = t.dataset.v; st.choice = ''; render(); }
     else if (a === 'exch') { // hand the answers over to the Give-an-item form
@@ -168,12 +166,18 @@ ${recs.length ? `<ul class="mp-list">${recs.map(r => `<li class="rec"><span>${es
     else if (a === 'restart') { store.del(WK); st = fresh(); render(true); }
     else if (a === 'geo') {
       if (!navigator.geolocation) return void ($('gmsg').textContent = 'Location is not available in this browser.');
-      navigator.geolocation.getCurrentPosition(p => { if (gone) return; user = { lat: p.coords.latitude, lng: p.coords.longitude }; st.sort = 'near'; render(); }, () => { if (!gone) $('gmsg').textContent = 'Location permission was denied or unavailable. You can still use the finder.'; }, { timeout: 10000 });
+      const view = root;
+      navigator.geolocation.getCurrentPosition(p => { if (gone || view !== root || !$('gmsg')) return; user = { lat: p.coords.latitude, lng: p.coords.longitude }; st.sort = 'near'; render(); }, () => { if (!gone && view === root && $('gmsg')) $('gmsg').textContent = 'Location permission was denied or unavailable. You can still use the finder.'; }, { timeout: 10000 });
     } else if (a === 'record') {
       if (st.recId) return;
       const n = Math.max(1, Math.min(999, parseInt($('rn').value, 10) || 0)), id = 'r' + Date.now();
       if (!$('rc').checked || !n) return;
-      store.set(RK, store.get(RK, []).concat({ id, count: n, cat: st.cat, method: $('rm').value, date: $('rd').value }));
+      if (!store.set(RK, records().concat({ id, count: n, cat: st.cat, method: $('rm').value, date: $('rd').value }))) {
+        let notice = $('record-error');
+        if (!notice) { notice = document.createElement('p'); notice.id = 'record-error'; notice.className = 'mp-msg'; notice.setAttribute('role', 'alert'); $('rb').after(notice); }
+        notice.textContent = 'Could not save your transfer on this device.';
+        return;
+      }
       st.recId = id; render(true);
     }
   }
@@ -181,7 +185,7 @@ ${recs.length ? `<ul class="mp-list">${recs.map(r => `<li class="rec"><span>${es
     const t = e.target;
     if (t.id === 'rc') return void ($('rb').disabled = !t.checked);
     if (t.dataset.chk != null) { const i = +t.dataset.chk; st.checks = t.checked ? [...new Set([...st.checks, i])] : st.checks.filter(x => x !== i); return save(); }
-    if (t.dataset.rec) { const n = Math.max(1, Math.min(999, parseInt(t.value, 10) || 1)); return store.set(RK, store.get(RK, []).map(r => r.id === t.dataset.rec ? { ...r, count: n } : r)); }
+    if (t.dataset.rec) { const n = Math.max(1, Math.min(999, parseInt(t.value, 10) || 1)); return store.set(RK, records().map(r => r.id === t.dataset.rec ? { ...r, count: n } : r)); }
     const k = t.dataset.k; if (!k) return;
     if (t.type === 'radio') {
       st[k] = t.value; st.choice = '';
@@ -198,7 +202,8 @@ ${recs.length ? `<ul class="mp-list">${recs.map(r => `<li class="rec"><span>${es
   function init(container, CATS, opts) {
     cats = CATS; gone = false; data = null; loading = false; user = null; root = container.querySelector('.dn');
     const s = store.get(WK, null); st = Object.assign(fresh(), s && typeof s === 'object' ? s : {});
-    if (!(st.step >= 0 && st.step <= 3) || (st.step > 0 && !st.cat)) st.step = 0;
+    if (!(Number.isInteger(st.step) && st.step >= 0 && st.step <= 3) || (st.step > 0 && !st.cat)) st.step = 0;
+    if (typeof st.name !== 'string') st.name = '';
     if (!Array.isArray(st.checks)) st.checks = [];
     if (opts && opts.cat && cat(opts.cat)) { st = Object.assign(fresh(), { cat: opts.cat }); }
     mo = null;
