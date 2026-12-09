@@ -23,13 +23,17 @@
   function nav() {
     const user = A.current();
     if (!user) return '<a class="ra-access ra-sign" href="#sign-in">' + ic('user') + '<span>Sign in</span></a>';
+    const name = user.name?.trim() || 'My account';
+    const avatar = '<span class="ra-avatar" aria-hidden="true">' + esc(initials({ ...user, name })) + '</span>';
+    const profileMeta = [user.area, user.demo ? 'Fictional profile' : 'Local profile'].filter(Boolean).map(esc).join(' · ');
     const pending = A.requests().filter(r => r.ownerId === user.id && r.status === 'pending').length;
-    return '<details class="ra-menu"><summary class="ra-access" aria-label="' + esc(user.name + ' account menu' + (pending ? ', ' + pending + ' incoming requests' : '')) +
-      '"><span class="ra-avatar">' + esc(initials(user)) + '</span><span class="ra-menu-name">' + esc(user.name) + '</span>' +
-      (pending ? '<span class="ra-badge">' + pending + '</span>' : '') + '<span aria-hidden="true">▾</span></summary><div>' +
+    return '<details class="ra-menu"><summary class="ra-access" aria-expanded="false" aria-label="' + esc(name + ' — account menu' + (pending ? ', ' + pending + ' incoming requests' : '')) +
+      '">' + avatar + '<span class="ra-menu-name">' + esc(name) + '</span>' +
+      (pending ? '<span class="ra-badge" aria-hidden="true">' + pending + '</span>' : '') + ic('chevron') + '</summary><div>' +
+      '<div class="ra-menu-profile">' + avatar + '<div><strong>' + esc(name) + '</strong><p>' + profileMeta + '</p></div></div>' +
       links.map(([href, text]) => link(href, text, 'ra-menu-link')).join('') +
       link('#sign-in?switch=1', 'Switch Profile', 'ra-menu-link') +
-      '<button class="ra-menu-link" type="button" data-sign-out>Sign Out</button></div></details>';
+      '<button class="ra-menu-link ra-menu-signout" type="button" data-sign-out>Sign Out</button></div></details>';
   }
   function profileForm(user) {
     return '<form class="ra-form card" data-form="' + (user ? 'edit' : 'create') + '"><label>Display name<input class="mp-in" name="name" required maxlength="50" value="' +
